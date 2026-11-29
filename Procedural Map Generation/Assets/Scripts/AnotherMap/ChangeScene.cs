@@ -19,6 +19,7 @@ public class ChangeScene : MonoBehaviour
     }
     void LoadScene()
     {
+        sceneName = SceneManager.GetActiveScene().name;
         if(sceneName == "FirstRoom")
         SceneManager.LoadScene("SecondRoom");
         if(sceneName == "SecondRoom")

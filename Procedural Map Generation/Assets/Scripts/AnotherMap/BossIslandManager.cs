@@ -8,7 +8,7 @@ public class BossIslandManager : IslandManager
 
     public static BossIslandManager bossIslandManager;
     [SerializeField] Animator anim;
-    public bool isBoss = false;
+
     [SerializeField] GameObject elevator;
    
     public int waveCount = 0;
@@ -19,7 +19,6 @@ public class BossIslandManager : IslandManager
     }
     void Start()
     {
-        Debug.Log("entrei na do boss");
         
         PlayerStats.Instance.isBoss = true;
     }

@@ -149,8 +149,9 @@ public class Agent : MonoBehaviour
       if (boss.enemies.Count <= 0 )
             if (boss.waveCount < 4)
             {
+              boss.waveCount++;
                 boss.SpawnEnemies.SpawnEnemy();
-                boss.waveCount++;
+                
             }
             else
             {
