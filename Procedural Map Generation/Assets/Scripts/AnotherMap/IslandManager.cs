@@ -29,22 +29,13 @@ public class IslandManager : MonoBehaviour
     void Start()
     {
         if (firstIsle) OpenDoor();
+         Debug.Log("entrei na ilha");
     }
 
     void LateUpdate()
     {   
       
 
-        if (enemies.Count <= 0 && combatStarted)
-        {
-            if(AnotherWave() && !hasAnotherWave)
-            {
-            combatStarted = false;
-            spawnEnemies.SpawnEnemy();
-            }
-            else
-            OpenDoor();
-        }
     }
     public void CloseDoors()
     {
@@ -93,5 +84,6 @@ public class IslandManager : MonoBehaviour
         bool rd = Random.value >  0.5f;
         return rd;
     }
+    
 
 }

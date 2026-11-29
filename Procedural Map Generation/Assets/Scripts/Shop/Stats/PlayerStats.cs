@@ -51,6 +51,8 @@ public class PlayerStats : MonoBehaviour
 
     [SerializeField]
     private CharacterController cc;
+
+    public bool isBoss = false;
     void Awake()
     {
         if (Instance == null) Instance = this;

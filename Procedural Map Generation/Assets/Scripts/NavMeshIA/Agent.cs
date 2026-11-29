@@ -20,6 +20,7 @@ public class Agent : MonoBehaviour
   [HideInInspector]
   public bool droppedLoot;
   bool waitingFlashEffect;
+  [SerializeField] public IslandManager islandManager;
 
   IState state;
   void Awake()
@@ -95,28 +96,67 @@ public class Agent : MonoBehaviour
 
   public void Remove()
   {
-
-
-
     Destroy(gameObject);
   }
   void OnDestroy()
   {
-    if (IslandManager.islandManager != null)
-      IslandManager.islandManager.enemies.Remove(this);
-    if (!isLeader)
+    Debug.Log(PlayerStats.Instance.isBoss);
+    if(PlayerStats.Instance.isBoss)
+    AnotherBossWave();
+    else
+    AnotherWaveOrOpenDoor();
+
+
+
+    if (isLeader)
     {
+     // if (group.list.Count <= 0) return;
+      group.leader.isLeader = true;
+      group.leader = group.list[Random.Range(0, group.list.Count)];
       group.list.Remove(this);
     }
 
     else
     {
-      if (group.list.Count <= 0) return;
-      group.leader.isLeader = true;
-      group.leader = group.list[Random.Range(0, group.list.Count)];
-      group.list.Remove(this);
 
+      group.list.Remove(this);
     }
 
   }
-}
+  void AnotherWaveOrOpenDoor()
+  {
+    if (IslandManager.islandManager != null)
+    {
+     
+      islandManager.enemies.Remove(this);
+
+      if (islandManager.enemies.Count <= 0)
+      {
+        if (islandManager.AnotherWave() && !islandManager.hasAnotherWave)
+        {
+          islandManager.SpawnEnemies.SpawnEnemy();
+          islandManager.hasAnotherWave = true;
+        }
+        else
+          islandManager.OpenDoor();
+      }
+    }
+  }
+  void AnotherBossWave()
+  {
+    var boss = BossIslandManager.bossIslandManager;
+    boss.enemies.Remove(this);
+      if (boss.enemies.Count <= 0 )
+            if (boss.waveCount < 4)
+            {
+                boss.SpawnEnemies.SpawnEnemy();
+                boss.waveCount++;
+            }
+            else
+            {
+                boss.CallElevator();
+                boss.OpenDoor();
+            }
+        }
+  }
+

@@ -235,10 +235,13 @@ MonoBehaviour:
   island: {fileID: 5952805704376200780}
   wallCol: {fileID: 942777412556154547}
   firstIsle: 0
+  hasAnotherWave: 0
   combatStarted: 0
   spawnEnemies: {fileID: 1466500035415131938}
   anim: {fileID: 2532722898339365159}
+  isBoss: 0
   elevator: {fileID: 2812915839445315030}
+  waveCount: 0
 --- !u!1 &4681184247181065123
 GameObject:
   m_ObjectHideFlags: 0
@@ -866,6 +869,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7342415309201653553, guid: b37e7c0168caddb48812698df61c665f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5690175691123393864}
+    - targetCorrespondingSourceObject: {fileID: 7342415309201653553, guid: b37e7c0168caddb48812698df61c665f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 309411778273009839}
   m_SourcePrefab: {fileID: 100100000, guid: b37e7c0168caddb48812698df61c665f, type: 3}
 --- !u!1 &2812915839445315030 stripped
 GameObject:
@@ -908,6 +914,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChangeScene
   sceneName: SecondRoom
   animator: {fileID: 2532722898339365159}
+--- !u!65 &309411778273009839
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812915839445315030}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &3189301297572837228 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7975504949862393227, guid: b37e7c0168caddb48812698df61c665f, type: 3}
