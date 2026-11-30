@@ -3,28 +3,46 @@ using UnityEngine;
 
 public class SpawnEnemies : MonoBehaviour
 {
-    [SerializeField] private GameObject[] enemy;
+    [SerializeField] private Agent[] enemy;
     [SerializeField] private int min;
     [SerializeField] private int max;
     [SerializeField] private float radius;
     [SerializeField] private Transform[] spawnPoints;
+    [SerializeField] IslandManager islandManager;
+    int waveCount = 0;
     void Start()
     {
         SpawnEnemy();
     }
-    void SpawnEnemy()
+    public void SpawnEnemy()
     {
-        var count = Random.Range(min , max);
-        for(int i = 0; i<count; i++)
+
+        var count = Random.Range(min, max);
+
+
+        for (int i = 0; i < count; i++)
         {
-            int R = Random.Range(0, enemy.Length);
             var circle = Random.insideUnitSphere * radius;
             circle.y = 0;
+            var rd = Random.Range(0, enemy.Length);
+            var pos = spawnPoints[Random.Range(0, spawnPoints.Length)];
 
-            var pos =  spawnPoints[Random.Range(0,spawnPoints.Length)].position + circle;
-            Instantiate(enemy[R], pos,Quaternion.identity, transform);
+            enemy[rd].islandManager = islandManager;
+            islandManager.enemies.Add(Instantiate(enemy[rd], pos.position + circle, Quaternion.identity, pos));
+
         }
+        foreach (var enemy in spawnPoints )
+        {
+            var group = enemy.GetComponent<GroupFormation>();
+           
+           group.SetLeader();
+        }
+        waveCount ++;
+        
+        islandManager.CloseDoors();
+        islandManager.combatStarted = true;
+        if(waveCount == 2)islandManager.hasAnotherWave = true;
     }
 
- 
+
 }
