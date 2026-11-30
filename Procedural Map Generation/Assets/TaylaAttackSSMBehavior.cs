@@ -8,6 +8,7 @@ public class TaylaAttackSSMBehavior : StateMachineBehaviour
     int inputWindowTag = Animator.StringToHash("Input Window");
     int inputWindowAux = Animator.StringToHash("Input Window Aux");
     int inputLockTag = Animator.StringToHash("Input Lock");
+    int freeSpinTag = Animator.StringToHash("Free Spin");
     int inputX = Animator.StringToHash("XInput");
     int inputY = Animator.StringToHash("YInput");
     int inputCharged = Animator.StringToHash("ChargedInput");
@@ -19,6 +20,7 @@ public class TaylaAttackSSMBehavior : StateMachineBehaviour
     public static bool attacking = false;
     public static bool canAttack = true;
     public static bool canTurn = true;
+    public static bool freeSpin = false;
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         if (stateInfo.tagHash == inputWindowTag)
@@ -41,6 +43,10 @@ public class TaylaAttackSSMBehavior : StateMachineBehaviour
             animator.ResetTrigger(inputY);
             animator.SetBool(inputCharging, false);
             animator.SetInteger(inputCharged, 0);
+        }
+        else if(stateInfo.tagHash == freeSpinTag)
+        {
+            freeSpin = true;
         }
         if (stateInfo.tagHash == groundPound)
         {
@@ -70,6 +76,10 @@ public class TaylaAttackSSMBehavior : StateMachineBehaviour
         if (stateInfo.tagHash == inputLockTag)
         {
             canAttack = true;
+        }
+        else if (stateInfo.tagHash == freeSpinTag)
+        {
+            freeSpin = false;
         }
         ResetAir();
     }

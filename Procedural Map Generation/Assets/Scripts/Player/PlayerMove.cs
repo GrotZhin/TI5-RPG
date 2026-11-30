@@ -1,4 +1,5 @@
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -100,10 +101,12 @@ public class PlayerMove : MonoBehaviour
     private void HandleLockTargetChanged(Transform target)
     {
         lockedTarget = target;
+        Move = MoveLocked;
     }
     private void HandleLockTargetCleared()
     {
         lockedTarget = null;
+        Move = MoveUnlocked;
     }
 
     // [SAVE-INTEGRATION] devolve false se não houver estamina (ou se não existir PlayerStats, libera).
@@ -197,8 +200,9 @@ public class PlayerMove : MonoBehaviour
             float angle = Vector3.SignedAngle(transform.forward, moveDir.normalized, Vector3.up);
             if (animator.deltaRotation.eulerAngles.y < 1)
             {
-                bool attackTurnWindow = TaylaAttackSSMBehavior.attacking && TaylaAttackSSMBehavior.canTurn && turnWindow > 0.0f;
-                if (attackTurnWindow || !TaylaAttackSSMBehavior.attacking || animator.runtimeAnimatorController.name == "TaylaModel") transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, rotationSpeed * rotationMultiplier);
+                bool attackTurnWindow = TaylaAttackSSMBehavior.attacking && ((TaylaAttackSSMBehavior.canTurn && turnWindow > 0.0f) || TaylaAttackSSMBehavior.freeSpin);
+                if (attackTurnWindow || !TaylaAttackSSMBehavior.attacking || animator.runtimeAnimatorController.name == "TaylaModel") 
+                    transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, rotationSpeed * rotationMultiplier);
             }
         }
         else
@@ -210,25 +214,31 @@ public class PlayerMove : MonoBehaviour
     void MoveLocked(float deltaTime)
     {
         moveDir = moveInput;
-
         float inputMagnitude = Mathf.Clamp01(moveDir.magnitude);
 
-        animator.SetFloat("Input Magnitude", inputMagnitude, 0.03f, deltaTime);
+        animator.SetFloat("Input Magnitude", inputMagnitude, 0.05f, deltaTime);
 
-        moveDir = Quaternion.AngleAxis(cc.transform.rotation.eulerAngles.y, Vector3.up) * moveDir;
-        moveDir.Normalize();
-
-        ySpeed += Physics.gravity.y * deltaTime;
+        moveDir = Quaternion.AngleAxis(Camera.main.transform.rotation.eulerAngles.y, Vector3.up) * moveInput;
 
         if (moveDir != Vector3.zero)
         {
             animator.SetBool("IsMoving", true);
-            animator.SetBool("IsStrafing", true);
+
+            Quaternion toRotation = Quaternion.LookRotation(moveDir.normalized, Vector3.up);
+
+            float angle = Vector3.SignedAngle(transform.forward, moveDir.normalized, Vector3.up);
+            if (animator.deltaRotation.eulerAngles.y < 1)
+            {
+                if (TaylaAttackSSMBehavior.attacking)
+                    return;
+                else if (!TaylaAttackSSMBehavior.attacking || animator.runtimeAnimatorController.name == "TaylaModel")
+                    transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, rotationSpeed * rotationMultiplier);
+            }
         }
         else
         {
             animator.SetBool("IsMoving", false);
-            animator.SetBool("IsStrafing", false);
+            transform.rotation = Quaternion.LookRotation(lockedTarget.position - transform.position);
         }
     }
 
