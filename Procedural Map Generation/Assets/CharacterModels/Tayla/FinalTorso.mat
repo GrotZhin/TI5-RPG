@@ -37,7 +37,7 @@ Material:
     IgnoreProjection: False
   disabledShaderPasses:
   - MOTIONVECTORS
-  m_LockedProperties: 
+  m_LockedProperties: _SelfShadowShadowTAtViewDirection
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -363,7 +363,7 @@ Material:
     - _Cull: 2
     - _CullMode: 0
     - _CullModeForward: 2
-    - _Culling: 2
+    - _Culling: 0
     - _CustomLightDirectionFollowObjectRotation: 0
     - _CustomLightDirectionIntensity: 0
     - _Cutoff: 0.5
@@ -735,7 +735,7 @@ Material:
     - _HighlightMaskColor: {r: 1, g: 1, b: 0, a: 1}
     - _InvPrimScale: {r: 1, g: 1, b: 0, a: 0}
     - _IridescenceThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
-    - _MainColor: {r: 1, g: 1, b: 1, a: 1}
+    - _MainColor: {r: 0.7490196, g: 0.7490196, b: 0.7490196, a: 1}
     - _MatCapColor: {r: 1, g: 1, b: 1, a: 1}
     - _ObjPosi: {r: 0, g: 0, b: 0, a: 0}
     - _ObjectForward: {r: 0, g: 0, b: 0, a: 0}
@@ -745,7 +745,7 @@ Material:
     - _OutlineMaskColor: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineOffset: {r: 0, g: 0, b: 0, a: 1}
     - _Outline_Color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    - _OverallShadowColor: {r: 1.4980392, g: 0.38157585, b: 0.38157585, a: 1}
+    - _OverallShadowColor: {r: 0.7490196, g: 0.19078793, b: 0.19078793, a: 1}
     - _PTCol: {r: 0, g: 0, b: 0, a: 1}
     - _PrevPosition: {r: 0, g: 0, b: 0, a: 0}
     - _RefracColor: {r: 1, g: 1, b: 1, a: 1}

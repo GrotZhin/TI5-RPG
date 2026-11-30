@@ -19,7 +19,12 @@ public class ChangeScene : MonoBehaviour
     }
     void LoadScene()
     {
-        SceneManager.LoadScene(sceneName);
+        sceneName = SceneManager.GetActiveScene().name;
+        if(sceneName == "FirstRoom")
+        SceneManager.LoadScene("SecondRoom");
+        if(sceneName == "SecondRoom")
+        SceneManager.LoadScene("Lobby");
+
     }
     void OnTriggerEnter(Collider other)
     {

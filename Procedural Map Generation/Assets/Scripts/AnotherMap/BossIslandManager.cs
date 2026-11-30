@@ -8,32 +8,22 @@ public class BossIslandManager : IslandManager
 
     public static BossIslandManager bossIslandManager;
     [SerializeField] Animator anim;
+
     [SerializeField] GameObject elevator;
    
-    int waveCount = 0;
+    public int waveCount = 0;
     
     void Awake()
     {
         bossIslandManager = this;
     }
-    
-
-    void LateUpdate()
+    void Start()
     {
-        if (enemies.Count <= 0 && combatStarted)
-        {
-            if (waveCount < 4)
-            {
-                SpawnEnemies.SpawnEnemy();
-
-            }
-            else
-            {
-                CallElevator();
-                OpenDoor();
-            }
-        }
+        
+        PlayerStats.Instance.isBoss = true;
     }
+
+   
 
     public void CallElevator()
     {
