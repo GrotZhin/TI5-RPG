@@ -30,7 +30,8 @@ public class LockOnSystem : MonoBehaviour
     [SerializeField] private InputActionReference switchTargetAction;
 
     public Transform CurrentTarget { get; private set; }
-    public bool IsLockedOn => CurrentTarget != null;
+    bool lockInputPressed = false;
+    public bool IsLockedOn => lockInputPressed? CurrentTarget != null : false;
     public Transform PlayerRoot => playerRoot != null ? playerRoot : transform;
 
     private Camera Cam
@@ -73,9 +74,20 @@ public class LockOnSystem : MonoBehaviour
 
     private void Update()
     {
-        if (!IsLockedOn) return;
+        if (!IsLockedOn)
+        {
+            if (lockInputPressed)
+            {
+                //Se o personagem morrer, mas estava travado, podemos procurar o proximo ou simplesmente destravar
+                Unlock();
+                //TryLockOnBestTarget();
+                return;
+            }
+            else
+                return;
+        }
 
-        if (CurrentTarget == null || !CurrentTarget.gameObject.activeInHierarchy || Vector3.Distance(playerRoot.position, CurrentTarget.position) > lockRadius * 1.5f)
+        if (!CurrentTarget.gameObject.activeInHierarchy || Vector3.Distance(playerRoot.position, CurrentTarget.position) > lockRadius * 1.5f)
         {
             Unlock();
             return;
@@ -89,9 +101,11 @@ public class LockOnSystem : MonoBehaviour
         if (IsLockedOn)
         {
             Unlock();
+            lockInputPressed = false;
         }
         else
         {
+            lockInputPressed = true;
             TryLockOnBestTarget();
         }
     }
@@ -113,8 +127,9 @@ public class LockOnSystem : MonoBehaviour
 
     public void Unlock()
     {
-        if (!IsLockedOn) return;
+        if (!IsLockedOn && !lockInputPressed) return;
         CurrentTarget = null;
+        lockInputPressed = false;
         OnTargetUnlocked?.Invoke();
     }
 

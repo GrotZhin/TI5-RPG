@@ -238,7 +238,8 @@ public class PlayerMove : MonoBehaviour
         else
         {
             animator.SetBool("IsMoving", false);
-            transform.rotation = Quaternion.LookRotation(lockedTarget.position - transform.position);
+            if (lockedTarget != null)
+                transform.rotation = Quaternion.LookRotation(lockedTarget.position - transform.position);
         }
     }
 
