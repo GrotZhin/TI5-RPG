@@ -1819,6 +1819,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackCheck
   attackPoint: {fileID: 9194669155817499510}
   skill: {fileID: 11400000, guid: 59a0d80fe47db70448a9d03ec566599b, type: 2}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 1024
 --- !u!114 &3475534842119047670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1842,6 +1845,7 @@ MonoBehaviour:
   attackCheck: {fileID: 4463387179889281345}
   renderer: {fileID: 3700503786001510182}
   droppedLoot: 0
+  islandManager: {fileID: 0}
 --- !u!195 &6966487388619058507
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1856,7 +1860,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 1.2
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1

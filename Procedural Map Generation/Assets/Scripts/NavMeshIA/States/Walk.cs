@@ -23,12 +23,13 @@ public class Walk : IState
         agent.animator.applyRootMotion = true;
         agent.agent.updatePosition = false;
         agent.agent.updateRotation = true;
+        agent.agent.speed = 3.5f;
 
         // agent.Invoke("Move", 1);
         coroutine = agent.StartCoroutine(Move());
 
 
-        agent.StartCoroutine(SortState(4));
+        agent.StartCoroutine(SortState(1));
     }
 
     private void SyncronizeAnimator()
@@ -83,7 +84,7 @@ public class Walk : IState
         else
         {
 
-            agent.StartCoroutine(SortState(4));
+            agent.StartCoroutine(SortState(2));
         }
 
     }

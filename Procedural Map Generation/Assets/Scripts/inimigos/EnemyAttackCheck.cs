@@ -1,5 +1,6 @@
 
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyAttackCheck : MonoBehaviour
@@ -7,11 +8,12 @@ public class EnemyAttackCheck : MonoBehaviour
     public Transform attackPoint;
     public readonly HashSet<PlayerStats> alreadyHit = new HashSet<PlayerStats>();
     public SkillData skill;
+    [SerializeField] LayerMask layerMask;
 
     public void CheckCollision()
     {
        
-        Collider[] colliders = Physics.OverlapSphere(attackPoint.position, skill.HitBox);
+        Collider[] colliders = Physics.OverlapSphere(attackPoint.position, skill.HitBox, layerMask);
 
         for (int i = 0; i < colliders.Length; i++)
         {
@@ -34,6 +36,7 @@ public class EnemyAttackCheck : MonoBehaviour
     }
      void OnDrawGizmos()
     {
+         if (skill == null) return;
             Gizmos.DrawWireSphere(attackPoint.position, skill.HitBox);
     }
 }

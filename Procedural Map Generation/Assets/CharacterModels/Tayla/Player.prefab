@@ -18281,6 +18281,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 954e723ab5f74464fa235fa3c58e3ee4, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 954e723ab5f74464fa235fa3c58e3ee4, type: 3}
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
@@ -22500,6 +22504,7 @@ MonoBehaviour:
   currentShield: 0
   islandPosition: {fileID: 0}
   cc: {fileID: 8919949567253215178}
+  isBoss: 0
 --- !u!114 &8598953473315845756
 MonoBehaviour:
   m_ObjectHideFlags: 0
