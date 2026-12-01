@@ -23,6 +23,7 @@ public class Agent : MonoBehaviour
   [SerializeField] public IslandManager islandManager;
 
   IState state;
+  public IState State => state;
   void Awake()
   {
     agent = GetComponent<NavMeshAgent>();

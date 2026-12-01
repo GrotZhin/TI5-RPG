@@ -29,7 +29,7 @@ public class Walk : IState
         coroutine = agent.StartCoroutine(Move());
 
 
-        agent.StartCoroutine(SortState(1));
+        //agent.StartCoroutine(SortState(1));
     }
 
     private void SyncronizeAnimator()

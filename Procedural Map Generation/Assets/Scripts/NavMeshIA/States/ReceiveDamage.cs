@@ -39,10 +39,17 @@ public class ReceiveDamage : IState
     {
 
         AnimatorStateInfo state = agent.animator.GetCurrentAnimatorStateInfo(0);
+        
         if (state.IsTag("damage") && agent.animator.IsInTransition(0))
         {
+            if(Random.value > 0.6f)
             agent.ChangeState(new Walk(agent));
+            else 
+            agent.ChangeState(new GiveDamage(agent));
+            
         }
+
+
 
     }
 
