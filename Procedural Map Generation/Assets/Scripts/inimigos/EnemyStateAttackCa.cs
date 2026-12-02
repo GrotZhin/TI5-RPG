@@ -22,14 +22,7 @@ public class EnemyStateAttackCa : IState
         //Debug.Log("Atack entrou");
         renderer.material.color = Color.red;
         agent.nav.updateRotation = false;
-        if (agent.player != null)
-        {
-            //agent.player.dano(10);
-            //Debug.Log("atack saiu  " + agent.player.vida);
-        }
-        dir = agent.player.transform.position - agent.transform.position;
-        dir.y = 0;
-        agent.transform.rotation = Quaternion.LookRotation(dir);
+        agent.transform.LookAt(agent.player.transform.position);
         animator = agent.GetComponent<Animator>();
         animator.SetBool("atacar", true);
         chace = Random.Range(0, 100);
@@ -40,11 +33,9 @@ public class EnemyStateAttackCa : IState
     public void Execute(float delta)
     {
         //Debug.Log("atack executando");
-        
+        agent.check.CheckCollision();
         if (animator.GetBool("transformar"))
         {
-            agent.nav.speed = 10;
-            agent.nav.acceleration = 10;
             agent.check.skill = agent.s2;
             if (animator.GetBool("atacar"))
             {
@@ -60,8 +51,8 @@ public class EnemyStateAttackCa : IState
         }
         else
         {
-            agent.nav.speed = 0;
             agent.check.skill = agent.s1;
+            agent.nav.velocity = Vector3.zero;
             if (animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.9f && !animator.IsInTransition(0) && animator.GetCurrentAnimatorStateInfo(0).shortNameHash.ToString() != ani1)
             {
                 if (chace < 50 || agent.player == null)
@@ -78,6 +69,7 @@ public class EnemyStateAttackCa : IState
                 }
             }
         }
+        agent.nav.speed = animator.velocity.magnitude;
     }
 
     public void Exit()
@@ -85,10 +77,7 @@ public class EnemyStateAttackCa : IState
         //animator.SetBool("IsMoving", false);
         //animator.SetFloat("Input Magnitude", 0, 0, 0);
         animator.SetBool("atacar", false);
-        agent.GetNeighbours().Clear();
         agent.nav.ResetPath();
-        agent.nav.speed = 0.5f;
-        agent.nav.acceleration = 8;
         agent.nav.updateRotation = true;
     }
 

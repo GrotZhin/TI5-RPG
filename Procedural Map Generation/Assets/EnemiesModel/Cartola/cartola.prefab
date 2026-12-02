@@ -1298,25 +1298,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAgentCa
   player: {fileID: 0}
+  radius: 4.8
+  vida: 0
   renderer: {fileID: 4353724153795928307}
-  control:
-    self: {fileID: 5642713204493281454}
-    radius: 0
-    vida: 0
-    separate: 0
-    seek: 0
-    align: 0
-    avoid: 0
-    cohesion: 0
-    obstacle:
-      serializedVersion: 2
-      m_Bits: 0
-  neighbours: []
-  collider: {fileID: 2418171806886026759}
-  nav: {fileID: 7116655424401235260}
-  check: {fileID: 6845322106645098860}
   s1: {fileID: 11400000, guid: 59a0d80fe47db70448a9d03ec566599b, type: 2}
   s2: {fileID: 11400000, guid: b5501b9dad19a414bb2f633b1cd70657, type: 2}
+  nav: {fileID: 7116655424401235260}
+  check: {fileID: 6845322106645098860}
+  Lider: 0
+  collider: {fileID: 2418171806886026759}
+  formacaoes:
+  - {fileID: 11400000, guid: 57437a2eff3257d4298722bbcf2c720f, type: 2}
+  - {fileID: 11400000, guid: 313e3fb8a904358439c79ce22148fe74, type: 2}
 --- !u!195 &7116655424401235260
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1338,7 +1331,7 @@ NavMeshAgent:
   m_Height: 2
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 2
+  m_ObstacleAvoidanceType: 4
 --- !u!136 &6055379972740759031
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1401,8 +1394,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9faf8119ef9a3ea4ca10c401e52e055d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::trcarbone
-  bone2: {fileID: 4187114997476635825}
-  bone1: {fileID: 6425688391181084374}
+  bone2: {fileID: 6425688391181084374}
+  bone1: {fileID: 4187114997476635825}
   bone3: {fileID: 4740223073352547725}
   check: {fileID: 6845322106645098860}
 --- !u!1 &3328435816486855197

@@ -17,7 +17,7 @@ public class EnemyStateDanoCa : IState
     {
         //Debug.Log("Move entrou");
         renderer.material.color = Color.black;
-        agent.control.dano(5);
+        agent.dano(5);
         chace = Random.Range(0, 100);
         animator = agent.GetComponent<Animator>();
         animator.SetBool("Dano", true);
@@ -43,7 +43,7 @@ public class EnemyStateDanoCa : IState
 
     public void Exit()
     {
-        Debug.Log("dano saiu  " + agent.control.vida);
+        Debug.Log("dano saiu  " + agent.vida);
         animator.SetBool("Dano", false);
     }
     
