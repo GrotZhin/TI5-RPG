@@ -31,6 +31,7 @@ public class EnemyStateMoveCa: IState
         animator = agent.GetComponent<Animator>();
         //animator.SetBool("IsMoving", true);
         animator.SetBool("andar", true);
+        animator.Play(animator.GetCurrentAnimatorStateInfo(0).fullPathHash, 0, 0f);
         agent.nav.SetDestination(agent.transform.position + (Random.insideUnitSphere * 5));
 
         if (!agent.Lider && agent.grupo.membros.Count > 1)
