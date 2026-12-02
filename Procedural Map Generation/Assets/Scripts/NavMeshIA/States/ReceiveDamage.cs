@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -20,12 +21,12 @@ public class ReceiveDamage : IState
     {
         Debug.Log("Entrei no state dnv");
         Debug.Log("damage: " + damage);
-        bool isDead = agent.stats.Damage(damage);
-        if (isDead)
+        agent.isDead = agent.stats.Damage(damage);
+        if (agent.isDead)
         {
-        agent.ChangeState(new Death(agent));
-      
-        } 
+            agent.ChangeState(new Death(agent));
+
+        }
 
 
         agent.animator.Play("damage", 0, 0f);
@@ -37,16 +38,16 @@ public class ReceiveDamage : IState
 
     public void Execute(float delta)
     {
-
-        AnimatorStateInfo state = agent.animator.GetCurrentAnimatorStateInfo(0);
         
+        AnimatorStateInfo state = agent.animator.GetCurrentAnimatorStateInfo(0);
+
         if (state.IsTag("damage") && agent.animator.IsInTransition(0))
         {
-            if(Random.value > 0.6f)
-            agent.ChangeState(new Walk(agent));
-            else 
-            agent.ChangeState(new GiveDamage(agent));
-            
+            if (Random.value > 0.6f)
+                agent.ChangeState(new Walk(agent));
+            else
+                agent.ChangeState(new GiveDamage(agent));
+
         }
 
 
@@ -58,5 +59,5 @@ public class ReceiveDamage : IState
 
         Debug.Log("Sai do state");
     }
-    
+
 }

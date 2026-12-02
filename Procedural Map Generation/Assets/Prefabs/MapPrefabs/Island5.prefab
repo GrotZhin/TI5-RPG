@@ -373,7 +373,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4461622632805357268}
   - {fileID: 3449969209907225059}
   - {fileID: 8943536247808634894}
   - {fileID: 1320393563314314871}
@@ -389,6 +388,7 @@ Transform:
   - {fileID: 8943288643002562489}
   - {fileID: 5159040520199506505}
   - {fileID: 383313318127402375}
+  - {fileID: 7680481370604231963}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6988685904872318385
@@ -469,8 +469,9 @@ MonoBehaviour:
   enemies: []
   islandId: 0
   island: {fileID: 5161513982095503321}
-  wallCol: {fileID: 7775343240761319147}
+  wallCol: {fileID: 0}
   firstIsle: 0
+  hasAnotherWave: 0
   combatStarted: 0
   spawnEnemies: {fileID: 7802222206432515682}
 --- !u!1 &8829429770802729922
@@ -707,6 +708,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1994540188986420333, guid: 5f2b0a76c0929454788b3a3a91ffe631, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5065082097285767113, guid: 5f2b0a76c0929454788b3a3a91ffe631, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -715,19 +720,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6697829881238008076, guid: 5f2b0a76c0929454788b3a3a91ffe631, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f2b0a76c0929454788b3a3a91ffe631, type: 3}
---- !u!4 &4461622632805357268 stripped
+--- !u!4 &7680481370604231963 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 1936297003080773533, guid: 5f2b0a76c0929454788b3a3a91ffe631, type: 3}
-  m_PrefabInstance: {fileID: 2825382013920131401}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7775343240761319147 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5535579816799807394, guid: 5f2b0a76c0929454788b3a3a91ffe631, type: 3}
+  m_CorrespondingSourceObject: {fileID: 5594395313875084370, guid: 5f2b0a76c0929454788b3a3a91ffe631, type: 3}
   m_PrefabInstance: {fileID: 2825382013920131401}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2916522079659967125
