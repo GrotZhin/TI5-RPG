@@ -26,9 +26,11 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - N_F_DDMD_ON
+  - N_F_LLI_ON
   - N_F_O_ON
   - N_F_RDC_ON
   - N_F_RELGI_ON
+  - N_F_RL_ON
   - N_F_SS_ON
   - N_F_TRANSAFFSHA_ON
   - _UVSET_UV0
@@ -213,7 +215,7 @@ Material:
     - _GlossyReflections: 0
     - _Glow_Edge_Width: 1
     - _HighlightColorPower: 1
-    - _LLI_Max: 1
+    - _LLI_Max: 0.2
     - _LLI_Min: 0
     - _LigIgnoYNorDir: 0
     - _LightAffectOutlineColor: 0
@@ -246,7 +248,7 @@ Material:
     - _N_F_GLOT: 0
     - _N_F_HDLS: 0
     - _N_F_HPSS: 0
-    - _N_F_LLI: 0
+    - _N_F_LLI: 1
     - _N_F_MC: 0
     - _N_F_MSSOLTFO: 0
     - _N_F_NFD: 0
@@ -259,7 +261,7 @@ Material:
     - _N_F_R: 0
     - _N_F_RDC: 1
     - _N_F_RF: 0
-    - _N_F_RL: 0
+    - _N_F_RL: 1
     - _N_F_RLIS: 0
     - _N_F_SCO: 0
     - _N_F_SCT: 0
@@ -311,8 +313,8 @@ Material:
     - _ReflectionIntensity: 0
     - _RefracDepth: 0.05
     - _RefracInten: 1
-    - _RimLigInt: 1
-    - _RimLightColorPower: 10
+    - _RimLigInt: 0.403
+    - _RimLightColorPower: 43.62
     - _RimLightInLight: 1
     - _RimLightSoftness: 1
     - _RimLightUnfill: 1.5
@@ -381,19 +383,19 @@ Material:
     - _GlossColor: {r: 1, g: 1, b: 1, a: 1}
     - _Glow_Color: {r: 1, g: 1, b: 1, a: 1}
     - _HighlightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _MainColor: {r: 1, g: 1, b: 1, a: 1}
+    - _MainColor: {r: 3.2111168, g: 3.2111168, b: 3.2111168, a: 1}
     - _ObjPosi: {r: 0, g: 0, b: 0, a: 0}
     - _ObjectForward: {r: 0, g: 0, b: 0, a: 0}
     - _ObjectRight: {r: 0, g: 0, b: 0, a: 0}
     - _OutResi: {r: 1, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineOffset: {r: 0, g: 0, b: 0, a: 1}
-    - _OverallShadowColor: {r: 0.18867922, g: 0.18867922, b: 0.18867922, a: 1}
+    - _OverallShadowColor: {r: 0.9169811, g: 0.60728365, b: 0.60728365, a: 1}
     - _PTCol: {r: 0, g: 0, b: 0, a: 1}
     - _PrevPosition: {r: 0, g: 0, b: 0, a: 0}
     - _RefracColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimLigPosi: {r: 1, g: 1, b: 1, a: 1}
-    - _RimLightColor: {r: 1, g: 1, b: 1, a: 1}
+    - _RimLightColor: {r: 0.21509439, g: 0.010556491, b: 0, a: 1}
     - _SSAOColor: {r: 0, g: 0, b: 0, a: 0}
     - _SelfLitColor: {r: 1, g: 1, b: 1, a: 1}
     - _SelfShadowRealTimeShadowColor: {r: 1, g: 1, b: 1, a: 1}

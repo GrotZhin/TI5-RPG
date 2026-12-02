@@ -607,6 +607,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3205789105000408012}
     m_Modifications:
+    - target: {fileID: 966252038204547592, guid: 1b5622bdcc722f649a6e51eff5b0c538, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2834316590436117209, guid: 1b5622bdcc722f649a6e51eff5b0c538, type: 3}
       propertyPath: m_Name
       value: Level.Esquadro
@@ -650,6 +654,10 @@ PrefabInstance:
     - target: {fileID: 3179069923649433699, guid: 1b5622bdcc722f649a6e51eff5b0c538, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459174278366859639, guid: 1b5622bdcc722f649a6e51eff5b0c538, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -85,5 +85,21 @@ public class IslandManager : MonoBehaviour
         return rd;
     }
     
+    public void AnotherWaveOrOpenDoor(Agent agent)
+  {
+    
+      enemies.Remove(agent);
 
+      if (enemies.Count <= 0)
+      {
+        if (AnotherWave() && !hasAnotherWave)
+        {
+          SpawnEnemies.SpawnEnemy();
+          hasAnotherWave = true;
+        }
+        else
+          OpenDoor();
+      }
+    
+  }
 }

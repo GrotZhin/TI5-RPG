@@ -34,7 +34,7 @@ public class SpawnEnemies : MonoBehaviour
         foreach (var enemy in spawnPoints )
         {
             var group = enemy.GetComponent<GroupFormation>();
-           
+            if(group.list.Count <= 0) continue;
            group.SetLeader();
         }
         waveCount ++;
