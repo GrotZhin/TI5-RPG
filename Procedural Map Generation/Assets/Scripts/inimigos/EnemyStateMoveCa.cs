@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Unity.Mathematics;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -9,11 +10,11 @@ using Random = UnityEngine.Random;
 public class EnemyStateMoveCa: IState
 {
     EnemyAgentCa agent;
-    int chace;
-    float time;
-    Animator animator;
-    Vector3 dir;
-    SkinnedMeshRenderer renderer;
+    public int chace;
+    public float time;
+    public Animator animator;
+    public Formacao formacao;
+    public SkinnedMeshRenderer renderer;
     float rotationSpeed = 5f;
     public EnemyStateMoveCa(EnemyAgentCa agent, SkinnedMeshRenderer renderer)
     {
@@ -24,75 +25,67 @@ public class EnemyStateMoveCa: IState
     public void Enter()
     {
         //Debug.Log("Move entrou");
-        agent.control.seek = 0.9f;
-        agent.control.separate = 0.65f;
-        agent.control.align = 0.08f;
-        agent.control.cohesion = 0.12f;
-        agent.control.avoid = 0.8f;
-
         renderer.material.color = Color.blue;
         chace = Random.Range(0, 100);
         time = Random.Range(5, 10);
         animator = agent.GetComponent<Animator>();
         //animator.SetBool("IsMoving", true);
         animator.SetBool("andar", true);
+        agent.nav.SetDestination(agent.transform.position + (Random.insideUnitSphere * 5));
+        
 
         
-        agent.nav.SetDestination(agent.transform.position + (Random.insideUnitSphere * 5));
-        agent.nav.velocity = Vector3.one;
     }
 
     public void Execute(float delta)
     {
-        //Debug.Log("move executando");
-        
-        if (agent.player)
+        if (!agent.Lider && agent.grupo.membros.Count > 1)
         {
-            if((agent.player.transform.position - agent.transform.position).magnitude < 1.5f)
-            {
-                if (chace > 80)
-                {
-                    agent.ChangeState(new EnemyStateMoveCa(agent, renderer));
-                }
-                else
-                {
-                    agent.ChangeState(new EnemyStateAttackCa(agent, renderer));
-                }
-                return;
-            }
-            agent.nav.SetDestination(agent.player.transform.position + Random.insideUnitSphere);
+            trocarformacao(agent.formacaoes[0].qualformacao);
+            animator.SetFloat("velocidadeanimaçao", 2);
+        }
+        else if (agent.Lider)
+        {
+            formacao = agent.formacaoes[0];
+        }
+        formacao.mover(agent, this, delta);
+        if (agent.nav.remainingDistance >= agent.nav.stoppingDistance)
+        {
+            animator.SetFloat("velocidadeanimaçao", 2);
+            agent.nav.speed = animator.velocity.magnitude;
         }
         else
         {
-            if (agent.nav.remainingDistance <= agent.nav.stoppingDistance)
+            float velocidadeAtual = animator.velocity.magnitude;
+            float velocidadeAnimacao = animator.GetFloat("velocidadeanimaçao");
+
+            if (velocidadeAtual > 0.001f &&
+                float.IsFinite(velocidadeAtual) &&
+                float.IsFinite(agent.nav.speed) &&
+                float.IsFinite(velocidadeAnimacao))
             {
-                
-                if (Random.Range(0, 100) < 10)
+                float resultado = (agent.nav.speed * velocidadeAnimacao) / velocidadeAtual;
+
+                if (float.IsFinite(resultado))
                 {
-                    agent.ChangeState(new EnemyStateIdleCa(agent, renderer));
-                }
-                else
-                {
-                    agent.nav.SetDestination(agent.transform.position + (Random.insideUnitSphere * 15));
+                    animator.SetFloat("velocidadeanimaçao", resultado);
                 }
             }
-            else
-            {
-                //dir = this.agent.control.Move();
-                //dir.y = 0;
-                //agent.nav.velocity = this.agent.control.Move(1, agent.nav.desiredVelocity);
-                //Debug.Log(agent.nav.velocity + "  " + this.agent.control.Move(1, agent.nav.desiredVelocity));
-            }
-            time -= delta;
         }
-        
-        
     }
 
     public void Exit()
     {
-        agent.GetNeighbours().Clear();
         agent.nav.ResetPath();
+        animator.SetFloat("velocidadeanimaçao", 1);
+    }
+
+    public void trocarformacao(int i)
+    {
+        if (!agent.Lider)
+        {
+            formacao = agent.formacaoes[i];
+        }
     }
     
 }

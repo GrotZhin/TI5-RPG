@@ -23,13 +23,6 @@ public class EnemyStateFleeCa : IState
 
     public void Enter()
     {
-        //Debug.Log("Move entrou");
-        agent.control.seek = 1f;
-        agent.control.separate = 0.85f;
-        agent.control.align = 0f;
-        agent.control.cohesion = 0f;
-        agent.control.avoid = 1f;
-
         renderer.material.color = Color.purple;
         chace = Random.Range(0, 100);
         time = Random.Range(5, 10);
@@ -49,28 +42,30 @@ public class EnemyStateFleeCa : IState
                 {
                     agent.ChangeState(new EnemyStateIdleCa(agent, renderer));
                 }
-                else if(chace < 80)
-                {
-                    agent.ChangeState(new EnemyStateTransformarCa(agent, renderer));
-                }
+                
                 else
                 {
                     agent.ChangeState(new EnemyStateMoveCa(agent, renderer));
                 }
                 return;
             }
-            agent.nav.speed = 3f;
             animator.SetFloat("velocidadeanimaçao", 3);
             agent.nav.SetDestination(agent.transform.position + (agent.player.transform.position - agent.transform.position).normalized * -1);
-            
+            if (agent.nav.remainingDistance >= agent.nav.stoppingDistance)
+            {
+                animator.SetFloat("velocidadeanimaçao", 2);
+                agent.nav.speed = animator.velocity.magnitude;
+            }
+        }
+        else
+        {
+            agent.ChangeState(new EnemyStateMoveCa(agent, renderer));
         }
     }
 
     public void Exit()
     {
-        agent.GetNeighbours().Clear();
         animator.SetFloat("velocidadeanimaçao", 1);
-        agent.nav.speed = 0.5f;
     }
 
 }

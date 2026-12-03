@@ -17,10 +17,15 @@ public class EnemyStateDanoCa : IState
     {
         //Debug.Log("Move entrou");
         renderer.material.color = Color.black;
-        agent.control.dano(5);
+        agent.dano(5);
+        if(agent.vida <= 0)
+        {
+            agent.ChangeState(new EnemyStateDeathCa(agent, renderer));
+        }
         chace = Random.Range(0, 100);
         animator = agent.GetComponent<Animator>();
         animator.SetBool("Dano", true);
+        animator.Play(animator.GetCurrentAnimatorStateInfo(0).fullPathHash, 0, 0f);
         time = 1;
     }
 
@@ -28,14 +33,17 @@ public class EnemyStateDanoCa : IState
     {
         time -= delta;
         //Debug.Log("move executando");
-        if (animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f && !animator.IsInTransition(0) && time <= 0)
+        if (animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f && !animator.IsInTransition(0) && time <= 0 && agent.gameObject.activeSelf)
         {
+            animator.SetBool("Dano", false);
             if (chace > 20 || agent.player == null)
             {
+                Debug.Log("aaaaaa");
                 agent.ChangeState(new EnemyStateFleeCa(agent, renderer));
             }
             else
             {
+                Debug.Log("bbbbb");
                 agent.ChangeState(new EnemyStateAttackCa(agent, renderer));
             }
         }
@@ -43,8 +51,9 @@ public class EnemyStateDanoCa : IState
 
     public void Exit()
     {
-        Debug.Log("dano saiu  " + agent.control.vida);
-        animator.SetBool("Dano", false);
+        Debug.Log("dano saiu  " + agent.vida);
+        
+        
     }
     
 }
