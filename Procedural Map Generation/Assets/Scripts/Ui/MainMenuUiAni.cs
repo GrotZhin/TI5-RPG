@@ -46,6 +46,8 @@ public class MainMenuUiAni : MonoBehaviour
     public GameObject GPCtrlscheme;
 
     private bool OptionsisAni = false;
+    private bool Credits = false;
+    public GameObject CreditScreen;
 
     void Start()
     {
@@ -98,12 +100,21 @@ public class MainMenuUiAni : MonoBehaviour
     
     public void Update()
     {
-        if (options && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+        if (Credits && options && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
         {
             if (!EventSystem.current.currentSelectedGameObject.transform.IsChildOf(Settings.transform))
             {
                 EventSystem.current.SetSelectedGameObject(FirstOptnButton);
             }
+        }
+
+        if (Credits)
+        {
+            CreditScreen.SetActive(true);
+        }
+        else
+        {
+           CreditScreen.SetActive(false); 
         }
     }
 
@@ -112,6 +123,11 @@ public class MainMenuUiAni : MonoBehaviour
         if (OptionsisAni) return;
         options = !options;
         OptionsAni();
+    }
+
+    public void CreditsToggle()
+    {
+        Credits = !Credits; 
     }
 
     public void OptionsAni()
