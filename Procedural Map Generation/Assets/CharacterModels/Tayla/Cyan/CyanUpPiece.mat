@@ -7,16 +7,20 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: FinalLegs 3
+  m_Name: CyanUpPiece
   m_Shader: {fileID: 4800000, guid: 6459b2db96a08ca41b0f9b39dc7ad59e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - N_F_DDMD_ON
+  - N_F_DNO_ON
   - N_F_EAL_ON
+  - N_F_ESSAO_ON
   - N_F_O_ON
   - N_F_RDC_ON
   - N_F_RELGI_ON
+  - N_F_RLIS_ON
+  - N_F_RL_ON
   - N_F_SS_ON
   - N_F_TRANSAFFSHA_ON
   - _UVSET_UV0
@@ -33,7 +37,7 @@ Material:
     IgnoreProjection: False
   disabledShaderPasses:
   - MOTIONVECTORS
-  m_LockedProperties: 
+  m_LockedProperties: _SelfShadowShadowTAtViewDirection
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -146,7 +150,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: fcbd645265a4702449bd9ff1d55edff3, type: 3}
+        m_Texture: {fileID: 2800000, guid: adf51344e1868554eba62c7eda45f3bd, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaskGloss:
@@ -296,11 +300,11 @@ Material:
     m_Ints:
     - _ToonMaterialVersion: 0
     m_Floats:
-    - _1st2nd_Shades_Feather: 0.0001
-    - _1st_ShadeColor_Feather: 0.292
-    - _1st_ShadeColor_Step: 0.245
-    - _2nd_ShadeColor_Feather: 0.0001
-    - _2nd_ShadeColor_Step: 0
+    - _1st2nd_Shades_Feather: 0.225
+    - _1st_ShadeColor_Feather: 0.604
+    - _1st_ShadeColor_Step: 0.488
+    - _2nd_ShadeColor_Feather: 0.225
+    - _2nd_ShadeColor_Step: 0.388
     - _AAS: 0.0001
     - _AORemapMax: 1
     - _AORemapMin: 0
@@ -333,8 +337,8 @@ Material:
     - _AutoRenderQueue: 1
     - _BaseColorOverridden: 0
     - _BaseColorVisible: 1
-    - _BaseColor_Step: 0.245
-    - _BaseShade_Feather: 0.292
+    - _BaseColor_Step: 0.488
+    - _BaseShade_Feather: 0.604
     - _Base_Speed: 0
     - _BleModDest: 0
     - _BleModSour: 1
@@ -359,7 +363,7 @@ Material:
     - _Cull: 2
     - _CullMode: 0
     - _CullModeForward: 2
-    - _Culling: 2
+    - _Culling: 0
     - _CustomLightDirectionFollowObjectRotation: 0
     - _CustomLightDirectionIntensity: 0
     - _Cutoff: 0.5
@@ -388,7 +392,7 @@ Material:
     - _DoubleSidedOutline: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
-    - _DynamicNoisyOutline: 0
+    - _DynamicNoisyOutline: 1
     - _EMISSIVE: 0
     - _EmissiveExposureWeight: 1
     - _EnableGeometricSpecularAA: 0
@@ -464,7 +468,7 @@ Material:
     - _LLI_Min: 0
     - _LigIgnoYNorDir: 0
     - _LightAffectOutlineColor: 0
-    - _LightAffectRimLightColor: 0
+    - _LightAffectRimLightColor: 1
     - _LightAffectShadow: 0
     - _LightDirection_MaskOn: 0
     - _LightFalloffAffectShadowT: 0
@@ -491,7 +495,7 @@ Material:
     - _N_F_DDMD: 1
     - _N_F_EAL: 1
     - _N_F_EPRF: 0
-    - _N_F_ESSAO: 0
+    - _N_F_ESSAO: 1
     - _N_F_FR: 0
     - _N_F_GLO: 0
     - _N_F_GLOT: 0
@@ -510,8 +514,8 @@ Material:
     - _N_F_R: 0
     - _N_F_RDC: 1
     - _N_F_RF: 0
-    - _N_F_RL: 0
-    - _N_F_RLIS: 0
+    - _N_F_RL: 1
+    - _N_F_RLIS: 1
     - _N_F_SCO: 0
     - _N_F_SCT: 0
     - _N_F_SE: 0
@@ -530,7 +534,7 @@ Material:
     - _NoiTexAffStraWidt: 0
     - _NoisTexInten: 1
     - _NoiseSize: 100
-    - _NoisyOutlineIntensity: 0
+    - _NoisyOutlineIntensity: 0.032
     - _NorMapAsDis: 0
     - _NormalMapIntensity: 1
     - _NormalMapSpace: 0
@@ -576,17 +580,17 @@ Material:
     - _ReflectionIntensity: 0
     - _RefracDepth: 0.05
     - _RefracInten: 1
-    - _RimLigInt: 1
+    - _RimLigInt: 0
     - _RimLight: 0
-    - _RimLightColorPower: 10
-    - _RimLightInLight: 1
+    - _RimLightColorPower: 0.42
+    - _RimLightInLight: 0
     - _RimLightOverridden: 0
-    - _RimLightSoftness: 1
-    - _RimLightUnfill: 1.5
+    - _RimLightSoftness: 0.973
+    - _RimLightUnfill: 3.14
     - _RimLightVisible: 1
-    - _RimLight_FeatherOff: 0
-    - _RimLight_InsideMask: 0.0001
-    - _RimLight_Power: 0.1
+    - _RimLight_FeatherOff: 1
+    - _RimLight_InsideMask: 0.133
+    - _RimLight_Power: 0.117
     - _Rotate_EmissiveUV: 0
     - _Rotate_MatCapUV: 0
     - _Rotate_NormalMapForMatCapUV: 0
@@ -604,15 +608,15 @@ Material:
     - _SelfLitIntensity: 0
     - _SelfLitPower: 2
     - _SelfShadowAffectedByLightShadowStrength: 0
-    - _SelfShadowHardness: 1
+    - _SelfShadowHardness: 0
     - _SelfShadowRealTimeShadowColorPower: 1
     - _SelfShadowRealtimeShadowIntensity: 1
     - _SelfShadowShadowTAtViewDirection: 0
     - _SelfShadowThreshold: 0.93
     - _Set_SystemShadowsToBase: 1
-    - _ShadeColor_Step: 0
+    - _ShadeColor_Step: 0.388
     - _ShadowColorTexturePower: 0
-    - _ShadowHardness: 0
+    - _ShadowHardness: 0.435
     - _ShadowTColorPower: 1
     - _ShadowTHardness: 1
     - _ShadowTIntensity: 1
@@ -708,7 +712,7 @@ Material:
     - _simpleUI: 0
     - _utsTechnique: 0
     m_Colors:
-    - _1st_ShadeColor: {r: 0.2679245, g: 0.24416514, b: 0.24416514, a: 1}
+    - _1st_ShadeColor: {r: 0.029797072, g: 0.08337965, b: 0.10188681, a: 1}
     - _2nd_ShadeColor: {r: 0, g: 0, b: 0, a: 1}
     - _AngelRingMaskColor: {r: 0, g: 1, b: 0, a: 1}
     - _AngelRing_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -731,24 +735,24 @@ Material:
     - _HighlightMaskColor: {r: 1, g: 1, b: 0, a: 1}
     - _InvPrimScale: {r: 1, g: 1, b: 0, a: 0}
     - _IridescenceThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
-    - _MainColor: {r: 1, g: 1, b: 1, a: 1}
+    - _MainColor: {r: 0.7490196, g: 0.7490196, b: 0.7490196, a: 1}
     - _MatCapColor: {r: 1, g: 1, b: 1, a: 1}
     - _ObjPosi: {r: 0, g: 0, b: 0, a: 0}
     - _ObjectForward: {r: 0, g: 0, b: 0, a: 0}
     - _ObjectRight: {r: 0, g: 0, b: 0, a: 0}
-    - _OutResi: {r: 1, g: 1, b: 1, a: 1}
+    - _OutResi: {r: 0.3, g: 0.3, b: 0.3, a: 0.3}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineMaskColor: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineOffset: {r: 0, g: 0, b: 0, a: 1}
     - _Outline_Color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    - _OverallShadowColor: {r: 1.1103153, g: 0.87647, b: 0.61038274, a: 1}
+    - _OverallShadowColor: {r: 0.029156245, g: 0.04397128, b: 0.07924521, a: 1}
     - _PTCol: {r: 0, g: 0, b: 0, a: 1}
     - _PrevPosition: {r: 0, g: 0, b: 0, a: 0}
     - _RefracColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimLigPosi: {r: 1, g: 1, b: 1, a: 1}
-    - _RimLightColor: {r: 1, g: 1, b: 1, a: 1}
+    - _RimLightColor: {r: 5.9921565, g: 0.84794587, b: 2.0779684, a: 1}
     - _RimLightMaskColor: {r: 1, g: 0, b: 1, a: 1}
-    - _SSAOColor: {r: 0, g: 0, b: 0, a: 0}
+    - _SSAOColor: {r: 0, g: 0.40958568, b: 0.6509804, a: 0}
     - _SecondShadeMaskColor: {r: 0, g: 0, b: 1, a: 1}
     - _SelfLitColor: {r: 1, g: 1, b: 1, a: 1}
     - _SelfShadowRealTimeShadowColor: {r: 1, g: 1, b: 1, a: 1}
