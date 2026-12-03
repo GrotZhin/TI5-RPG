@@ -3,9 +3,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using UnityEngine.Localization.SmartFormat.Utilities;
 
 [RequireComponent(typeof(NavMeshAgent))]
-public class Agent : MonoBehaviour
+public class Agent: MonoBehaviour
 {
   [HideInInspector]
   public NavMeshAgent agent;
@@ -24,46 +25,15 @@ public class Agent : MonoBehaviour
   [SerializeField] public IslandManager islandManager;
 
   IState state;
-  public IState State => state;
-  void Awake()
+  public IState State
   {
-    agent = GetComponent<NavMeshAgent>();
-
-    group = transform.parent.GetComponent<GroupFormation>();
-
-
-    if (isLeader)
-    {
-      group.leader = this;
-      GetComponentInChildren<SkinnedMeshRenderer>().material.color = Color.red;
-
-    }
-    else
-      group.list.Add(this);
-
-    state = new Idle(this);
-    state?.Enter();
-
-  }
-  public void AttackPlayer()
-  {
-    var rd = Random.Range(0, group.list.Count);
-    for (int i = 0; i < rd; i++)
-    {
-      var enemy = group.list[Random.Range(0, group.list.Count)];
-      enemy.ChangeState(new GiveDamage(enemy));
-    }
-  }
-  public void Update()
-  {
-    if(isDead )return;
-    state?.Execute(Time.deltaTime);
-    Debug.Log(state);
-  }
+    get => state;
+    set => state = value;
+    
+  } 
 
 
-
-  private void OnAnimatorMove()
+  public void OnAnimatorMove()
   {
 
     Vector3 rootPosition = animator.rootPosition;
@@ -102,17 +72,7 @@ public class Agent : MonoBehaviour
   {
     Destroy(gameObject);
   }
-  void OnDestroy()
-  {
-    Debug.Log(PlayerStats.Instance.isBoss);
-    if(PlayerStats.Instance.isBoss)
-    BossIslandManager.bossIslandManager.AnotherBossWave(this);
-    else
-    islandManager.AnotherWaveOrOpenDoor(this);
 
-    group.Remove(this);
-
-  }
  
   }
 
