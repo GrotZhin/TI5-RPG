@@ -4,7 +4,9 @@ using UnityEngine;
 public class SkillData : ScriptableObject
 {
     [SerializeField]
-    private float force;
+    private float damage;
+    [SerializeField]
+    private float stanceDamage = 10;
     [SerializeField]
     private float range;
     [SerializeField]
@@ -22,7 +24,8 @@ public class SkillData : ScriptableObject
 
     public float StylePoints => stylePoints;
     public float HitBox => hitBox;
-    public float Force => force;
+    public float Damage => damage;
+    public float StanceDamage => stanceDamage;
     public float Range => range;
     public float HitStop => hitStop;
     public bool Left => left;

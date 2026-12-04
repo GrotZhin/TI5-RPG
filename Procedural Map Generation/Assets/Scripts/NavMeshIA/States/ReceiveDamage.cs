@@ -8,28 +8,34 @@ public class ReceiveDamage : IState
     Agent agent;
     SkinnedMeshRenderer renderer;
     float damage;
+    float stance;
     float time;
+    bool breakStance = false;
 
-    public ReceiveDamage(Agent agent, float damage, SkinnedMeshRenderer renderer)
+    public ReceiveDamage(Agent agent, float damage, float stance, SkinnedMeshRenderer renderer)
     {
         this.agent = agent;
         this.damage = damage;
+        this.stance = stance;
         this.renderer = renderer;
 
     }
     public void Enter()
     {
-        Debug.Log("Entrei no state dnv");
-        Debug.Log("damage: " + damage);
         agent.isDead = agent.stats.Damage(damage);
+        breakStance = agent.stats.BreakStance(stance); 
         if (agent.isDead)
         {
-            agent.ChangeState(new Death(agent));
+            Debug.Log($"Die em: {agent.GetType().Name} no objeto {agent.name}", agent);
+            agent.Die(agent);
 
         }
 
-
+        if(breakStance)
+        
         agent.animator.Play("damage", 0, 0f);
+            
+        
 
         agent.FlashEffect(0.2f, renderer);
 
@@ -56,8 +62,7 @@ public class ReceiveDamage : IState
 
     public void Exit()
     {
-
-        Debug.Log("Sai do state");
+        if(breakStance) agent.stats.RestaureStance();        
     }
 
 }

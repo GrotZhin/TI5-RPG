@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 
 using UnityEngine;
@@ -7,6 +8,7 @@ using UnityEngine.Events;
 [RequireComponent(typeof(NavMeshAgent))]
 public class AgentTypeB : Agent
 {
+  [SerializeField] GameObject childPrefab;
 
   void Awake()
   {
@@ -18,6 +20,7 @@ public class AgentTypeB : Agent
     if (isLeader)
     {
       group.leader = this;
+      group.list.Add(this);
 
     }
     else
@@ -49,6 +52,15 @@ public class AgentTypeB : Agent
 
 
   }
- 
+  
+  public override void Die(Agent agent)
+  {
+    Debug.Log("rrr");
+    agent.ChangeState(new DeathB(agent));
+  }
+  public void SummonChilds()
+  {
+    Instantiate(childPrefab, transform.position, Quaternion.identity);
+  }
   }
 

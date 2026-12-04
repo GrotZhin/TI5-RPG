@@ -43,7 +43,7 @@ public class GroupFormation : MonoBehaviour
         if (list.Count <= 0) return;
         foreach (var agent in list)
         {
-            if (Vector3.Distance(agent.transform.position, PlayerStats.Instance.transform.position) <= 1f)
+            if (Vector3.Distance(agent.transform.position, PlayerStats.Instance.transform.position) <= agent.agent.stoppingDistance)
                 if (agent.State is not GiveDamage)
                     agent.ChangeState(new GiveDamage(agent));
         }

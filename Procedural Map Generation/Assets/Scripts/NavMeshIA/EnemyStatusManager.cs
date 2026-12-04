@@ -8,6 +8,7 @@ public class EnemyStatusManager : MonoBehaviour
     [SerializeField] EnemyStats stats;
     public EnemyStats Stats => stats;
     public float Life => life;
+    public float Stance => stance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,5 +22,15 @@ public class EnemyStatusManager : MonoBehaviour
         if (life <= 0)
             return true;
         else return false;
+    }
+    public bool BreakStance(float stanceDamage)
+    {
+        stance -= stanceDamage;
+        if(stance<= 0) return true;
+        else return false;
+    }
+    public void RestaureStance()
+    {
+        stance = stats.Stance /2;
     }
 }

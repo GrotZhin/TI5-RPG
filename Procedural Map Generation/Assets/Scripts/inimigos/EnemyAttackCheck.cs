@@ -20,7 +20,7 @@ public class EnemyAttackCheck : MonoBehaviour
             if (colliders[i].TryGetComponent<PlayerStats>(out PlayerStats stats))
             {
                 if (!alreadyHit.Add(stats)) continue;
-                stats.TakeDamage(skill.Force, transform.position);
+                stats.TakeDamage(skill.Damage, transform.position);
                 Debug.Log("acertei o player");
                 
             }

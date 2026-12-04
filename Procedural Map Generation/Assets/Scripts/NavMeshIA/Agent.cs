@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Xml.Serialization;
 
 using UnityEngine;
 using UnityEngine.AI;
@@ -35,7 +36,6 @@ public class Agent: MonoBehaviour
 
   public void OnAnimatorMove()
   {
-
     Vector3 rootPosition = animator.rootPosition;
     rootPosition.y = agent.nextPosition.y;
     agent.transform.position = rootPosition;
@@ -67,7 +67,7 @@ public class Agent: MonoBehaviour
     this.state = state;
     state?.Enter();
   }
-
+  public virtual void Die(Agent agent){}
   public void Remove()
   {
     Destroy(gameObject);

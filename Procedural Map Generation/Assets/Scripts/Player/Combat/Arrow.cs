@@ -16,7 +16,7 @@ public class Arrow : MonoBehaviour
     public void Init(SkillData skill)
     {
         this.skill = skill;
-        lifeSpawn = skill.Range/speed;
+        lifeSpawn = skill.Range / speed;
         Destroy(gameObject, lifeSpawn + 0.1f);
         transform.DOScale(Vector3.zero, lifeSpawn).SetEase(Ease.InQuart);
     }
@@ -41,7 +41,7 @@ public class Arrow : MonoBehaviour
                     GameFeel.gameFeel.Stop(data.HitStop);
                     GameFeel.gameFeel.CamaraShake();
                     if (StyleSystem.Instance != null) StyleSystem.Instance.RegisterHit(data);
-                    enemy.ChangeState(new ReceiveDamage(enemy, data.Force, enemy.renderer));
+                    enemy.ChangeState(new ReceiveDamage(enemy, data.Damage, data.StanceDamage, enemy.renderer));
                 }
             }
         }

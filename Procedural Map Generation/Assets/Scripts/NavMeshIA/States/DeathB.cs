@@ -2,21 +2,22 @@ using System.Collections;
 using UnityEngine;
 
 
-public class Death : IState
+public class DeathB : IState
 {
     Agent agent;
-    SkinnedMeshRenderer renderer;
-    float damage;
+
+
     float time;
 
-    public Death(Agent agent)
+    public DeathB(Agent agent)
     {
         this.agent = agent;
-       
+
 
     }
     public void Enter()
     {
+
         agent.animator.SetTrigger("isDead");
         time = 1;
         agent.isDead = true;
@@ -31,15 +32,17 @@ public class Death : IState
 
     public void Execute(float delta)
     {
-    
-    
+
+
     }
-      IEnumerator DisableMesh(Animator animator)
+    IEnumerator DisableMesh(Animator animator)
     {
         yield return new WaitUntil(() =>
         animator.GetCurrentAnimatorStateInfo(0).IsTag("Death"));
 
         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1);
+        if (agent is AgentTypeB agentB)
+            agentB.SummonChilds();
         agent.Remove();
     }
 

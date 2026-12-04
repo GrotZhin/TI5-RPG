@@ -18,7 +18,7 @@ public class AgentTypeA : Agent
     if (isLeader)
     {
       group.leader = this;
-      GetComponentInChildren<SkinnedMeshRenderer>().material.color = Color.red;
+      group.list.Add(this);
 
     }
     else
@@ -30,26 +30,29 @@ public class AgentTypeA : Agent
   }
 
 
-  
+
   public void Update()
   {
-    if(isDead )return;
+    if (isDead) return;
     State?.Execute(Time.deltaTime);
-    Debug.Log(State);
+    //Debug.Log(State);
   }
 
   void OnDestroy()
   {
-    Debug.Log(PlayerStats.Instance.isBoss);
+
     group.Remove(this);
-    if(islandManager == null) return;
-    if(PlayerStats.Instance.isBoss)
-    BossIslandManager.bossIslandManager.AnotherBossWave(this);
+    if (islandManager == null) return;
+    if (PlayerStats.Instance.isBoss)
+      BossIslandManager.bossIslandManager.AnotherBossWave(this);
     else
-    islandManager.AnotherWaveOrOpenDoor(this);
+      islandManager.AnotherWaveOrOpenDoor(this);
 
 
   }
- 
+  public override void Die(Agent agent)
+  {
+    agent.ChangeState(new DeathA(agent));
   }
+}
 
