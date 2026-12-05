@@ -52,7 +52,7 @@ public class Walk : IState
         bool shouldMove = velocity.magnitude > 0.5f
             && agent.agent.remainingDistance > agent.agent.stoppingDistance;
 
-        agent.animator.SetBool("walk", shouldMove);
+        agent.animator.SetBool("andar", shouldMove);
         agent.animator.SetFloat("locomotion", velocity.magnitude);
 
         float deltaMagnitude = worldDeltaPosition.magnitude;

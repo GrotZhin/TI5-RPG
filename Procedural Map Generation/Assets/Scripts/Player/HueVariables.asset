@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 499e7a1da1225524ebd25b70454d9311, type: 3}
+  m_Name: HueVariables
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponVariables
+  hue: 0
+  UIElements:
+    magenta:
+      color: {r: 1, g: 0.08235294, b: 0.5647059, a: 0}
+      weapon: {fileID: -925570107, guid: 2e2fa7453c397b943ad27878bf4fee2a, type: 3}
+      itemSlots: {fileID: 954577555, guid: 55ebace15d944684c9315bfed0cd1c3b, type: 3}
+      screenRect: {fileID: 886216631, guid: 2e2fa7453c397b943ad27878bf4fee2a, type: 3}
+    cyan:
+      color: {r: 0, g: 1, b: 1, a: 0}
+      weapon: {fileID: -1502096621, guid: 2e2fa7453c397b943ad27878bf4fee2a, type: 3}
+      itemSlots: {fileID: -781860351, guid: 55ebace15d944684c9315bfed0cd1c3b, type: 3}
+      screenRect: {fileID: 315852759, guid: 2e2fa7453c397b943ad27878bf4fee2a, type: 3}
+    yellow:
+      color: {r: 0, g: 0, b: 0, a: 0}
+      weapon: {fileID: 0}
+      itemSlots: {fileID: 0}
+      screenRect: {fileID: 0}
+  TaylaElements:
+    magenta:
+      materials:
+        upPiece: {fileID: 2100000, guid: 8b8160102599c894daf9b50b68d0073e, type: 2}
+        skirt: {fileID: 2100000, guid: 36ecd22d297f8364fa576cb830b269e4, type: 2}
+        legs: {fileID: 2100000, guid: 033d4b52bd77a194aad99c4549e76dcb, type: 2}
+        eyes: {fileID: 2100000, guid: d26619dff68f9be4ab097c8810c29134, type: 2}
+      animatorController: {fileID: 9100000, guid: a01ec2f2d1f29a441a9d49a86e4d931f, type: 2}
+    cyan:
+      materials:
+        upPiece: {fileID: 2100000, guid: a3a4629bcc574964fa1666c98c13646c, type: 2}
+        skirt: {fileID: 2100000, guid: f1e379ecc060fab4ea7cd6acca76d6b4, type: 2}
+        legs: {fileID: 2100000, guid: 4b1686eb5362b7242973a073e2525e6d, type: 2}
+        eyes: {fileID: 2100000, guid: bf75b178a9b820a4688e868721031a9b, type: 2}
+      animatorController: {fileID: 9100000, guid: df9748bd4647e934383a543673bbe2cc, type: 2}
+    yellow:
+      materials:
+        upPiece: {fileID: 0}
+        skirt: {fileID: 0}
+        legs: {fileID: 0}
+        eyes: {fileID: 0}
+      animatorController: {fileID: 0}

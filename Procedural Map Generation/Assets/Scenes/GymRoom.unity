@@ -701,11 +701,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!1 &65333869 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1011758340318684458, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
-  m_PrefabInstance: {fileID: 171862858}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &70091295
 GameObject:
   m_ObjectHideFlags: 0
@@ -3099,6 +3094,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 59486418515121498, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 484929357904178179, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
+      propertyPath: scissors.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 484929357904178179, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
+      propertyPath: 'scissors.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1748513953}
+    - target: {fileID: 484929357904178179, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
+      propertyPath: 'scissors.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1624325050}
+    - target: {fileID: 484929357904178179, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
+      propertyPath: 'scissors.Array.data[2]'
+      value: 
+      objectReference: {fileID: 811984360}
     - target: {fileID: 1221939404844916877, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
       propertyPath: m_Name
       value: Player
@@ -9756,11 +9771,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!95 &655379586 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 2240998246895074095, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
-  m_PrefabInstance: {fileID: 171862858}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &662572826 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 313419131182452941, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
@@ -10157,20 +10167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwitchModes
   type: 0
-  controllerList:
-  - {fileID: 9100000, guid: 665f343c0a4a63d43bb536922a9179d2, type: 2}
-  - {fileID: 9100000, guid: a01ec2f2d1f29a441a9d49a86e4d931f, type: 2}
-  - {fileID: 9100000, guid: df9748bd4647e934383a543673bbe2cc, type: 2}
-  scissors:
-  - {fileID: 1748513953}
-  - {fileID: 1624325050}
-  - {fileID: 811984360}
-  needle:
-  - {fileID: 1446951045}
-  - {fileID: 759267620}
-  - {fileID: 65333869}
-  - {fileID: 1299872645}
-  taylaani: {fileID: 655379586}
+  hueVariables: {fileID: 11400000, guid: 28b53930cc296274585a31d0067dacdf, type: 2}
 --- !u!1001 &678713945
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23017,11 +23014,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 750391858}
   m_CullTransparentMesh: 1
---- !u!1 &759267620 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6366407836814739655, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
-  m_PrefabInstance: {fileID: 171862858}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &784792043
 GameObject:
   m_ObjectHideFlags: 0
@@ -30854,11 +30846,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1293762867}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1299872645 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6688195324009772223, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
-  m_PrefabInstance: {fileID: 171862858}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1300824868
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34198,11 +34185,6 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
---- !u!1 &1446951045 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6631831189295067267, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
-  m_PrefabInstance: {fileID: 171862858}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1451245590
 GameObject:
   m_ObjectHideFlags: 0
@@ -34599,20 +34581,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwitchModes
   type: 1
-  controllerList:
-  - {fileID: 9100000, guid: 665f343c0a4a63d43bb536922a9179d2, type: 2}
-  - {fileID: 9100000, guid: a01ec2f2d1f29a441a9d49a86e4d931f, type: 2}
-  - {fileID: 9100000, guid: df9748bd4647e934383a543673bbe2cc, type: 2}
-  scissors:
-  - {fileID: 1748513953}
-  - {fileID: 1624325050}
-  - {fileID: 811984360}
-  needle:
-  - {fileID: 1446951045}
-  - {fileID: 65333869}
-  - {fileID: 1299872645}
-  - {fileID: 759267620}
-  taylaani: {fileID: 655379586}
+  hueVariables: {fileID: 11400000, guid: 28b53930cc296274585a31d0067dacdf, type: 2}
 --- !u!65 &1463483793
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -57601,6 +57570,10 @@ PrefabInstance:
     - target: {fileID: 1695095186635612611, guid: 168a83ee198533a4b938b2f89e93b245, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816500074120301116, guid: 168a83ee198533a4b938b2f89e93b245, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.858551
       objectReference: {fileID: 0}
     - target: {fileID: 1859800075650420033, guid: 168a83ee198533a4b938b2f89e93b245, type: 3}
       propertyPath: m_AnchorMax.x
