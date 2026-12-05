@@ -23,6 +23,8 @@ public class UiHueHandle : MonoBehaviour
     public void SetHue()
     {
         var UIElements = hueVariables.UIElements;
+        itensSlot.color = Color.white;
+        weapon.color = Color.white;
         switch (hueVariables.hue)
         {
             case HueVariables.HueStyle.MAGENTA:
@@ -52,7 +54,9 @@ public class UiHueHandle : MonoBehaviour
             case HueVariables.HueStyle.COLORLESS:
                 //screenRect.sprite = UIElements.yellow.screenRect;
                 itensSlot.sprite = null;
+                itensSlot.color = Color.clear;
                 weapon.sprite = null;
+                weapon.color = Color.clear;
 
                 //foreach (Image bar in healthBar) bar.color = UIElements.yellow.color;
                 break;

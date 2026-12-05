@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 [CreateAssetMenu(fileName = "HueVariables", menuName = "Matiz/HueVariables")]
 public class HueVariables : ScriptableObject
@@ -18,7 +19,8 @@ public class HueVariables : ScriptableObject
     void HueChange(HueStyle hue)
     {
         this.hue = hue;
-        SetHue();
+        if (SetHue != null)
+            SetHue();
     }
 
     public void ChangeToMagenta() => HueChange(HueStyle.MAGENTA);
