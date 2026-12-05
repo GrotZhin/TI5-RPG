@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Unity.Mathematics;
-using UnityEditor.Rendering;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 public class EnemyStateMoveCa: IState
