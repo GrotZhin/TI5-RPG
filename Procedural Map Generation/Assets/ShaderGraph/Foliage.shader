@@ -1,4 +1,3 @@
-
 Shader "Custom/Foliage"
 {
     Properties
@@ -8,26 +7,29 @@ Shader "Custom/Foliage"
         _MainTex ("Textura (alpha)", 2D) = "white" {}
         _Cutoff ("Alpha Cutoff", Range(0, 1)) = 0.5
 
-        [Header(Colors)]
-        _BottomColor ("Bottom Color", Color) = (0.30, 0.06, 0.08, 1)
-        _TopColor ("Top Color", Color) = (0.85, 0.28, 0.18, 1)
-        _PatchColor ("Tint Color (variacao por arvore)", Color) = (0.95, 0.55, 0.15, 1)
-        _TintVariation ("Tint Variation", Range(0, 1)) = 0.3
+        [Header(Cores)]
+        _BottomColor ("Cor de baixo", Color) = (0.30, 0.06, 0.08, 1)
+        _TopColor ("Cor de cima", Color) = (0.85, 0.28, 0.18, 1)
+        _PatchColor ("Tint (variacao por arvore)", Color) = (0.95, 0.55, 0.15, 1)
+        _TintVariation ("Variacao do tint", Range(0, 1)) = 0.3
 
-        [Header(Crown shape)]
-        _TreeHeight ("Tree Height", Float) = 6
-        _CrownCenterY ("Crown Center Y", Float) = 4
-        _SphericalNormals ("Spherical Normals", Range(0, 1)) = 0.8
+        [Header(Formato da copa)]
+        _TreeHeight ("Altura da arvore", Float) = 6
+        _CrownCenterY ("Centro da copa (Y)", Float) = 4
+        _SphericalNormals ("Normais esfericas", Range(0, 1)) = 0.8
 
-        [Header(Wind)]
-        _WindStrength ("Wind Strength", Float) = 0.15
-        _WindSpeed ("Wind Speed", Float) = 1.0
-        _WindScale ("Wind Scale", Float) = 0.1
-        _Flutter ("Leaf Flutter", Float) = 0.04
+        [Header(Vento)]
+        _WindStrength ("Forca", Float) = 0.15
+        _WindSpeed ("Velocidade", Float) = 1.0
+        _WindScale ("Escala", Float) = 0.1
+        _Flutter ("Tremida das folhas", Float) = 0.04
 
-        [Header(Lighting)]
-        _Translucency ("Translucency", Range(0, 1)) = 0.4
-        _AmbientBoost ("Ambient Boost", Range(0, 2)) = 1
+        [Header(Interacao com o player)]
+        _PlayerPush ("Forca do empurrao", Float) = 0.6
+
+        [Header(Luz)]
+        _Translucency ("Translucidez", Range(0, 1)) = 0.4
+        _AmbientBoost ("Luz ambiente", Range(0, 2)) = 1
     }
 
     SubShader
@@ -55,9 +57,12 @@ Shader "Custom/Foliage"
             float _WindSpeed;
             float _WindScale;
             float _Flutter;
+            float _PlayerPush;
             float _Translucency;
             float _AmbientBoost;
         CBUFFER_END
+
+        float4 _GrassPlayerPos;
 
         float Hash21(float2 p)
         {
@@ -70,11 +75,13 @@ Shader "Custom/Foliage"
         {
             float2 i = floor(p);
             float2 f = frac(p);
-            f = f * f * (3.0 - 2.0);
+            f = f * f * (3.0 - 2.0 * f);
+
             float a = Hash21(i);
             float b = Hash21(i + float2(1, 0));
             float c = Hash21(i + float2(0, 1));
             float d = Hash21(i + float2(1, 1));
+
             return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
         }
 
@@ -96,6 +103,21 @@ Shader "Custom/Foliage"
             posWS.y += flutter * 0.4;
             return posWS;
         }
+
+        float3 ApplyPlayerPush(float3 posWS)
+        {
+            float radius = max(_GrassPlayerPos.w, 0.001);
+            float3 away = posWS - _GrassPlayerPos.xyz;
+            float d = length(away);
+
+            float push = saturate(1.0 - d / radius);
+            push *= push;
+
+            float3 dir = away / max(d, 0.001);
+            dir.y *= 0.3; 
+
+            return posWS + dir * push * _PlayerPush;
+        }
         ENDHLSL
 
         Pass
@@ -110,6 +132,7 @@ Shader "Custom/Foliage"
             #pragma shader_feature_local _USE_TEX
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile_fog
 
             struct Attributes
             {
@@ -125,6 +148,7 @@ Shader "Custom/Foliage"
                 float3 normalWS : TEXCOORD1;
                 float2 uv : TEXCOORD2;
                 half3 color : TEXCOORD3;
+                half fogFactor : TEXCOORD4;
             };
 
             Varyings vert(Attributes IN)
@@ -132,6 +156,7 @@ Shader "Custom/Foliage"
                 Varyings OUT;
                 float3 posWS = TransformObjectToWorld(IN.positionOS);
                 posWS = ApplyWind(posWS, IN.positionOS);
+                posWS = ApplyPlayerPush(posWS);
 
                 float3 toCenter = IN.positionOS - float3(0, _CrownCenterY, 0);
                 float3 sphericalOS = normalize(toCenter + 1e-5);
@@ -145,6 +170,7 @@ Shader "Custom/Foliage"
 
                 OUT.positionWS = posWS;
                 OUT.positionCS = TransformWorldToHClip(posWS);
+                OUT.fogFactor = ComputeFogFactor(OUT.positionCS.z);
                 OUT.normalWS = TransformObjectToWorldDir(nOS);
                 OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
                 OUT.color = col;
@@ -173,6 +199,8 @@ Shader "Custom/Foliage"
 
                 float back = pow(saturate(dot(V, -mainLight.direction)), 4.0);
                 col += IN.color * mainLight.color * back * _Translucency;
+
+                col = MixFog(col, IN.fogFactor);
 
                 return half4(col, 1);
             }
@@ -215,6 +243,7 @@ Shader "Custom/Foliage"
                 VaryingsS OUT;
                 float3 posWS = TransformObjectToWorld(IN.positionOS);
                 posWS = ApplyWind(posWS, IN.positionOS);
+                posWS = ApplyPlayerPush(posWS);
                 float3 nWS = TransformObjectToWorldNormal(IN.normalOS);
 
                 #if _CASTING_PUNCTUAL_LIGHT_SHADOW

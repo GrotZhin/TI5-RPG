@@ -239,7 +239,6 @@ MonoBehaviour:
   combatStarted: 0
   spawnEnemies: {fileID: 1466500035415131938}
   anim: {fileID: 2532722898339365159}
-  isBoss: 0
   elevator: {fileID: 2812915839445315030}
   waveCount: 0
 --- !u!1 &4681184247181065123
@@ -718,6 +717,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Level.1 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6700098030766973515, guid: 705cbff2bfd3c314f9b66d93a3e67141, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f6d71ea35c7d1fc4287c50462af11612, type: 2}
     - target: {fileID: 6700098030766973515, guid: 705cbff2bfd3c314f9b66d93a3e67141, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 

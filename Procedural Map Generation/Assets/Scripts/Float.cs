@@ -10,21 +10,26 @@ public class Float : MonoBehaviour
     public float objRotY;
 
     private Vector3 startPos;
+    private Quaternion startRot;
+    private float startTime;
 
     void Start()
     {
-        startPos = transform.position;
+        startPos = transform.localPosition;
+        startRot = transform.localRotation;
+        startTime = Time.time;
     }
 
     void Update()
     {
-        float y = startPos.y + Mathf.Sin(Time.time * frequency) * amplitude;
-        transform.position = new Vector3(startPos.x, y, startPos.z);
+        float t = Time.time - startTime;
 
-        float rotY = objRotY;
-        float rotZ = Mathf.Sin(Time.time * rotationSpeed) * rotationAmount;
-        float rotX = Mathf.Cos(Time.time * rotationSpeed * 0.7f) * rotationAmount;
+        float y = Mathf.Sin(t * frequency) * amplitude;
+        transform.localPosition = startPos + new Vector3(0, y, 0);
 
-        transform.rotation = Quaternion.Euler(rotX, rotY, rotZ);
+        float rotZ = Mathf.Sin(t * rotationSpeed) * rotationAmount;
+        float rotX = Mathf.Cos(t * rotationSpeed * 0.7f) * rotationAmount;
+
+        transform.localRotation = startRot * Quaternion.Euler(rotX, objRotY, rotZ);
     }
 }

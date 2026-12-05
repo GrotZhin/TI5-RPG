@@ -1,32 +1,31 @@
-
 Shader "Custom/Grass"
 {
     Properties
     {
-        [Header(Colors)]
-        _BaseColor ("Base Color", Color) = (0.10, 0.32, 0.12, 1)
-        _TipColor ("Tip Color", Color) = (0.58, 0.88, 0.28, 1)
-        _PatchColor ("Patch Color", Color) = (0.85, 0.85, 0.25, 1)
-        _PatchScale ("Patch Scale", Float) = 0.06
-        _PatchAmount ("Patch Amount", Range(0, 1)) = 0.35
+        [Header(Cores)]
+        _BaseColor ("Cor da base", Color) = (0.10, 0.32, 0.12, 1)
+        _TipColor ("Cor da ponta", Color) = (0.58, 0.88, 0.28, 1)
+        _PatchColor ("Cor das manchas", Color) = (0.85, 0.85, 0.25, 1)
+        _PatchScale ("Tamanho das manchas", Float) = 0.06
+        _PatchAmount ("Quantidade de manchas", Range(0, 1)) = 0.35
 
-        [Header(Height)]
-        _Height ("Height", Float) = 0.6
-        _HeightVariation ("Height Variation", Range(0, 1)) = 0.4
+        [Header(Altura)]
+        _Height ("Altura", Float) = 0.6
+        _HeightVariation ("Variacao de altura", Range(0, 1)) = 0.4
 
-        [Header(Wind)]
-        _WindStrength ("Wind Strength", Float) = 0.35
-        _WindSpeed ("Wind Speed", Float) = 1.2
-        _WindScale ("Wind Scale", Float) = 0.15
-        _WindDir ("Wind Direction (XZ)", Vector) = (1, 0.4, 0, 0)
+        [Header(Vento)]
+        _WindStrength ("Forca", Float) = 0.35
+        _WindSpeed ("Velocidade", Float) = 1.2
+        _WindScale ("Escala", Float) = 0.15
+        _WindDir ("Direcao (XZ)", Vector) = (1, 0.4, 0, 0)
 
-        [Header(Lighting)]
-        _Translucency ("Translucency", Range(0, 1)) = 0.5
-        _AmbientBoost ("Ambient Boost", Range(0, 2)) = 1
+        [Header(Luz)]
+        _Translucency ("Translucidez", Range(0, 1)) = 0.5
+        _AmbientBoost ("Luz ambiente", Range(0, 2)) = 1
 
-        [Header(Distance)]
-        _FadeStart ("Fade Start", Float) = 40
-        _FadeEnd ("Fade End", Float) = 60
+        [Header(Distancia)]
+        _FadeStart ("Comeca a sumir", Float) = 40
+        _FadeEnd ("Some de vez", Float) = 60
     }
 
     SubShader
@@ -96,11 +95,13 @@ Shader "Custom/Grass"
             {
                 float2 i = floor(p);
                 float2 f = frac(p);
-                f = f * f * (3.0 - 2.0);
+                f = f * f * (3.0 - 2.0 * f);
+
                 float a = Hash21(i);
                 float b = Hash21(i + float2(1, 0));
                 float c = Hash21(i + float2(0, 1));
                 float d = Hash21(i + float2(1, 1));
+
                 return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
             }
 

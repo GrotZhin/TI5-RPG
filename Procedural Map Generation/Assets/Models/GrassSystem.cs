@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 public class GrassSystem : MonoBehaviour
 {
     public enum SpawnMode { LayerObjects, Box }
-
+    float nextPlayerSearch;
     struct Blade { public Matrix4x4 objectToWorld; }
 
     class Chunk
@@ -22,32 +22,32 @@ public class GrassSystem : MonoBehaviour
     }
 
     [Header("Material")]
-    [Tooltip("Material usando o shader Custom/Grass")]
+    [Tooltip("Material que usa o shader Custom/Grass")]
     public Material sourceMaterial;
 
-    [Header("Onde nasce a grama")]
+    [Header("Onde nasce")]
     public SpawnMode mode = SpawnMode.LayerObjects;
-    [Tooltip("LayerObjects: layers dos objetos que recebem grama. Box: layers do chão para o raycast.")]
+    [Tooltip("LayerObjects: layers dos objetos que recebem grama. Box: layers do chao pro raycast.")]
     public LayerMask groundMask = ~0;
     [Range(0, 90)] public float maxSlope = 40f;
     [Range(0, 1)] public float alignToNormal = 0.3f;
-    [Tooltip("Limite")]
+    [Tooltip("Limite total de folhas")]
     public int maxBlades = 300000;
 
     [Header("Bloqueio")]
-    [Tooltip("Layers dos objetos que NÃO podem ter grama")]
+    [Tooltip("Layers dos objetos que NAO podem ter grama")]
     public LayerMask blockerMask = 0;
-    [Tooltip("Raio da checagem de colisão")]
     public float blockerRadius = 0.12f;
+    [Tooltip("Nao nasce grama debaixo de coisa (telhado, ponte...)")]
     public bool skipCovered = true;
     public float coverHeight = 40f;
 
-    [Header("Modo Box)")]
+    [Header("Modo Box")]
     public Vector2 areaSize = new Vector2(60, 60);
     public float rayHeight = 50f;
 
     [Header("Densidade")]
-    [Tooltip("Gramas")]
+    [Tooltip("Folhas por metro quadrado")]
     public float density = 18f;
     public float chunkSize = 10f;
     public int seed = 1234;
@@ -55,10 +55,10 @@ public class GrassSystem : MonoBehaviour
     [Range(2, 6)] public int bladeSegments = 3;
 
     [Header("Altura")]
-    [Min(0)] public float grassHeight = 0.3f;
+    public float grassHeight = 0.3f;
     [Range(0, 1)] public float heightVariation = 0.4f;
 
-    [Header("Distância / LOD")]
+    [Header("Distancia / LOD")]
     public float drawDistance = 40f;
     public float lodStartDistance = 15f;
     [Range(0.05f, 1)] public float farDensity = 0.3f;
@@ -69,7 +69,7 @@ public class GrassSystem : MonoBehaviour
     public float windScale = 0.15f;
     public Vector2 windDirection = new Vector2(1, 0.4f);
 
-    [Header("Interação")]
+    [Header("Interacao")]
     public Transform player;
     public float playerRadius = 1.5f;
 
@@ -78,31 +78,32 @@ public class GrassSystem : MonoBehaviour
     readonly List<Chunk> chunks = new List<Chunk>();
     readonly Dictionary<Vector2Int, Bucket> buckets = new Dictionary<Vector2Int, Bucket>();
     readonly Dictionary<Vector3Int, bool> coverCache = new Dictionary<Vector3Int, bool>();
+
     Material mat;
     Mesh mesh;
     Plane[] planes = new Plane[6];
-    bool warnedCam;
     int totalBlades;
 
     void OnEnable()
     {
         if (sourceMaterial == null)
         {
-            Debug.LogError("Sem material", this);
+            Debug.LogError("GrassSystem: falta o material", this);
             enabled = false;
             return;
         }
 
         mat = new Material(sourceMaterial) { enableInstancing = true };
         mesh = BuildBladeMesh(bladeSegments, bladeWidth);
+
         var sw = System.Diagnostics.Stopwatch.StartNew();
         Generate();
         sw.Stop();
 
         if (totalBlades == 0)
-            Debug.LogWarning("0 gramas", this);
+            Debug.LogWarning("GrassSystem: nenhuma folha gerada, confere as layers", this);
         else
-            Debug.Log(" " + totalBlades + " gramas geradas em " + chunks.Count + " chunk(s), " + sw.Elapsed.TotalSeconds.ToString("F1") + " s.", this);
+            Debug.Log(totalBlades + " folhas em " + chunks.Count + " chunks (" + sw.Elapsed.TotalSeconds.ToString("F1") + "s)", this);
 
         Shader.SetGlobalVector(PlayerPosId, new Vector4(0, -9999, 0, 0.001f));
     }
@@ -121,6 +122,7 @@ public class GrassSystem : MonoBehaviour
         buckets.Clear();
         coverCache.Clear();
         totalBlades = 0;
+
         var rnd = new System.Random(seed);
 
         if (mode == SpawnMode.LayerObjects) ScatterOnLayerMeshes(rnd);
@@ -130,6 +132,7 @@ public class GrassSystem : MonoBehaviour
         {
             Bucket b = kv.Value;
             if (b.blades.Count == 0) continue;
+
             var bounds = new Bounds();
             bounds.SetMinMax(b.min, b.max);
             chunks.Add(new Chunk { bounds = bounds, blades = b.blades.ToArray() });
@@ -149,10 +152,10 @@ public class GrassSystem : MonoBehaviour
 
             Mesh m = mf.sharedMesh;
             if (m == null) continue;
+
             if (!m.isReadable)
             {
-                Debug.LogWarning("a malha '" + m.name + "' (objeto '" + mf.name +
-                    "') não tem Read/Write ligado", mf);
+                Debug.LogWarning("Malha '" + m.name + "' (objeto '" + mf.name + "') sem Read/Write ligado, pulando", mf);
                 continue;
             }
 
@@ -161,7 +164,8 @@ public class GrassSystem : MonoBehaviour
             Matrix4x4 l2w = mf.transform.localToWorldMatrix;
 
             var wv = new Vector3[verts.Length];
-            for (int i = 0; i < verts.Length; i++) wv[i] = l2w.MultiplyPoint3x4(verts[i]);
+            for (int i = 0; i < verts.Length; i++)
+                wv[i] = l2w.MultiplyPoint3x4(verts[i]);
 
             for (int t = 0; t < tris.Length; t += 3)
             {
@@ -179,15 +183,12 @@ public class GrassSystem : MonoBehaviour
 
                 for (int k = 0; k < count; k++)
                 {
-                    if (totalBlades >= maxBlades)
-                    {
-
-                        return;
-                    }
+                    if (totalBlades >= maxBlades) return;
 
                     float r1 = Mathf.Sqrt((float)rnd.NextDouble());
                     float r2 = (float)rnd.NextDouble();
                     Vector3 p = (1 - r1) * a + r1 * (1 - r2) * b + r1 * r2 * c;
+
                     AddBlade(p, n, rnd);
                 }
             }
@@ -226,7 +227,11 @@ public class GrassSystem : MonoBehaviour
 
         if (skipCovered)
         {
-            var key = new Vector3Int(Mathf.FloorToInt(p.x * 2f), Mathf.FloorToInt(p.y * 2f), Mathf.FloorToInt(p.z * 2f));
+            var key = new Vector3Int(
+                Mathf.FloorToInt(p.x * 2f),
+                Mathf.FloorToInt(p.y * 2f),
+                Mathf.FloorToInt(p.z * 2f));
+
             if (!coverCache.TryGetValue(key, out bool covered))
             {
                 covered = Physics.Raycast(p + Vector3.up * coverHeight, Vector3.down, coverHeight - 0.2f,
@@ -244,8 +249,7 @@ public class GrassSystem : MonoBehaviour
     {
         if (IsBlocked(pos)) return;
 
-        Quaternion align = Quaternion.FromToRotation(Vector3.up,
-            Vector3.Slerp(Vector3.up, normal, alignToNormal));
+        Quaternion align = Quaternion.FromToRotation(Vector3.up, Vector3.Slerp(Vector3.up, normal, alignToNormal));
         Quaternion rot = align * Quaternion.Euler(0, (float)rnd.NextDouble() * 360f, 0);
         float w = Mathf.Lerp(0.8f, 1.3f, (float)rnd.NextDouble());
 
@@ -262,21 +266,24 @@ public class GrassSystem : MonoBehaviour
         totalBlades++;
     }
 
+    void FindPlayer()
+    {
+        if (player != null) return;
+        if (Time.time < nextPlayerSearch) return;
+
+        nextPlayerSearch = Time.time + 1f;
+
+        GameObject go = GameObject.FindGameObjectWithTag("Player");
+        if (go != null) player = go.transform;
+    }
+
     void Update()
     {
+
         Camera cam = Camera.main;
-        if (cam == null)
-        {
-            if (!warnedCam)
-            {
-                warnedCam = true;
-            }
+        if (cam == null || mat == null) return;
 
-            return;
-        }
-
-        if (mat == null) return;
-
+        FindPlayer();
         mat.SetFloat("_Height", grassHeight);
         mat.SetFloat("_HeightVariation", heightVariation);
         mat.SetFloat("_WindStrength", windStrength);
@@ -334,6 +341,7 @@ public class GrassSystem : MonoBehaviour
             float t = i / (float)segments;
             float w = Mathf.Lerp(0.5f, 0.12f, t) * width;
             float z = t * t * 0.12f;
+
             verts.Add(new Vector3(-w, t, z));
             verts.Add(new Vector3(w, t, z));
             uvs.Add(new Vector2(0, t));
@@ -363,6 +371,7 @@ public class GrassSystem : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         if (mode != SpawnMode.Box) return;
+
         Gizmos.color = new Color(0.3f, 1f, 0.3f, 0.6f);
         Gizmos.DrawWireCube(transform.position, new Vector3(areaSize.x, 0.2f, areaSize.y));
     }

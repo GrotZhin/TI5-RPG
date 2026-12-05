@@ -20,13 +20,14 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Mat_Gradient
+  m_Name: Mat_GradientIsland
   m_Shader: {fileID: 4800000, guid: 6459b2db96a08ca41b0f9b39dc7ad59e, type: 3}
   m_Parent: {fileID: 2100000, guid: e22f4fabe160ec34494a063a51f5a694, type: 2}
   m_ModifiedSerializedProperties: 16
   m_ValidKeywords:
   - N_F_DDMD_ON
   - N_F_LLI_ON
+  - N_F_MC_ON
   - N_F_O_ON
   - N_F_RDC_ON
   - N_F_RELGI_ON
@@ -55,13 +56,19 @@ Material:
     - _BleModDest: 0
     - _BleModSour: 1
     - _Culling: 0
+    - _GIFlatShade: 0
+    - _GIShadeThreshold: 0
     - _LLI_Max: 0.2
+    - _LightAffectShadow: 0
+    - _LightFalloffSoftness: 0.05
     - _N_F_EAL: 0
     - _N_F_LLI: 1
+    - _N_F_MC: 1
     - _N_F_RL: 1
     - _Opacity: 1
     - _OutlineWidth: 1
-    - _RimLigInt: 0.403
+    - _RELG: 1
+    - _RimLigInt: 0.151
     - _RimLightColorPower: 43.62
     - _SimTrans: 0
     - _TRANSMODE: 0
