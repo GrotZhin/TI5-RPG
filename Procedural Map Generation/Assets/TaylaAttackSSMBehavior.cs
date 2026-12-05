@@ -81,6 +81,10 @@ public class TaylaAttackSSMBehavior : StateMachineBehaviour
         {
             freeSpin = false;
         }
+        else if(stateInfo.tagHash == groundPound)
+        {
+            TaylaAnimationBehavior.ResetAirActions(true);
+        }
         ResetAir();
     }
 

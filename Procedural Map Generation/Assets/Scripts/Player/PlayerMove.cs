@@ -229,8 +229,9 @@ public class PlayerMove : MonoBehaviour
             float angle = Vector3.SignedAngle(transform.forward, moveDir.normalized, Vector3.up);
             if (animator.deltaRotation.eulerAngles.y < 1)
             {
-                if (TaylaAttackSSMBehavior.attacking)
-                    return;
+                bool attackTurnWindow = TaylaAttackSSMBehavior.attacking && ((TaylaAttackSSMBehavior.canTurn && turnWindow > 0.0f) || TaylaAttackSSMBehavior.freeSpin);
+                if (attackTurnWindow && lockedTarget != null)
+                    transform.rotation = Quaternion.LookRotation(lockedTarget.position - transform.position);
                 else if (!TaylaAttackSSMBehavior.attacking || animator.runtimeAnimatorController.name == "TaylaModel")
                     transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, rotationSpeed * rotationMultiplier);
             }
