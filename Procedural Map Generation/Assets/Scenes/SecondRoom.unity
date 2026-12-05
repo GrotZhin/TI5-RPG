@@ -465,6 +465,82 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!1 &900015364
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 900015365}
+  - component: {fileID: 900015366}
+  m_Layer: 0
+  m_Name: Grass
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &900015365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900015364}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.94715, y: -2.71003, z: 1.1345499}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7806242357068836080}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &900015366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900015364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78053e7272b489d4c981fd65fe85efdf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrassSystem
+  sourceMaterial: {fileID: 2100000, guid: 366656c3490e35945ad07e1018aa04a7, type: 2}
+  mode: 0
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4096
+  maxSlope: 40
+  alignToNormal: 0.3
+  maxBlades: 0
+  blockerMask:
+    serializedVersion: 2
+    m_Bits: 513
+  blockerRadius: 0.12
+  skipCovered: 1
+  coverHeight: 3
+  areaSize: {x: 40, y: 33}
+  rayHeight: 50
+  density: 40
+  chunkSize: 10
+  seed: 1234
+  bladeWidth: 0.1
+  bladeSegments: 3
+  grassHeight: 0.4
+  heightVariation: 0
+  drawDistance: 60
+  lodStartDistance: 20
+  farDensity: 0.15
+  windStrength: 0.35
+  windSpeed: 1.2
+  windScale: 0.15
+  windDirection: {x: 1, y: 0.4}
+  player: {fileID: 0}
+  playerRadius: 1.5
 --- !u!1 &953951090
 GameObject:
   m_ObjectHideFlags: 0
@@ -821,9 +897,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3237480618588263262, guid: 21decfba43de1a94db64cd18ef359abc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 900015365}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 21decfba43de1a94db64cd18ef359abc, type: 3}
+--- !u!4 &7806242357068836080 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3237480618588263262, guid: 21decfba43de1a94db64cd18ef359abc, type: 3}
+  m_PrefabInstance: {fileID: 7806242357068836079}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
