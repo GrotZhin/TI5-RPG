@@ -3105,6 +3105,7 @@ GameObject:
   - component: {fileID: 3035195410701006355}
   - component: {fileID: 6802225451825729112}
   - component: {fileID: 3053028131066105697}
+  - component: {fileID: 1362889377666614956}
   - component: {fileID: 5025662202051146853}
   m_Layer: 5
   m_Name: UI
@@ -3297,6 +3298,26 @@ MonoBehaviour:
   arrowOffsetX: -260
   SelectScale: 1.15
   UnScale: 0.9
+--- !u!114 &1362889377666614956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3449642761700424191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78f3c0e31b3a5414aa42dd1fedec5cf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiHueHandle
+  hueVariables: {fileID: 11400000, guid: 28b53930cc296274585a31d0067dacdf, type: 2}
+  screenRect: {fileID: 3971394613945133685}
+  itensSlot: {fileID: 1426314201802011762}
+  weapon: {fileID: 741068779537098571}
+  healthBar:
+  - {fileID: 1889147087347309620}
+  - {fileID: 149739790360050227}
+  - {fileID: 3959102524934532368}
 --- !u!114 &5025662202051146853
 MonoBehaviour:
   m_ObjectHideFlags: 0

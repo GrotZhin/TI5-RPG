@@ -37,7 +37,7 @@ public class SwitchModes : MonoBehaviour
                     hueVariables.hue = HueVariables.HueStyle.COLORLESS;
                 }
             }
-            other.GetComponent<PlayerHueHandle>().SetHue();
+            hueVariables.SetHue();
         }
     }
 }

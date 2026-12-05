@@ -3098,6 +3098,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.size
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 59486418515121498, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a3a4629bcc574964fa1666c98c13646c, type: 2}
     - target: {fileID: 484929357904178179, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
       propertyPath: scissors.Array.size
       value: 3
@@ -3214,6 +3218,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[4]'
       value: 
       objectReference: {fileID: 2100000, guid: b0674c9d972dc1f48bf9837cfb769ae0, type: 2}
+    - target: {fileID: 4246153663009767388, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4978943548597566855, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
       propertyPath: cc
       value: 
@@ -33686,6 +33694,8 @@ MonoBehaviour:
   isDead: 0
   islandManager: {fileID: 0}
   childPrefab: {fileID: 993221124}
+  childNumbers: 0
+  radius: 0
 --- !u!1 &1398005494
 GameObject:
   m_ObjectHideFlags: 0

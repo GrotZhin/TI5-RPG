@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [CreateAssetMenu(fileName = "HueVariables", menuName = "Matiz/HueVariables")]
 public class HueVariables : ScriptableObject
@@ -11,4 +12,17 @@ public class HueVariables : ScriptableObject
 
     [Header("Elementos da Tayla")]
     public TaylaHueCollection TaylaElements;
+
+    public UnityAction SetHue;
+
+    void HueChange(HueStyle hue)
+    {
+        this.hue = hue;
+        SetHue();
+    }
+
+    public void ChangeToMagenta() => HueChange(HueStyle.MAGENTA);
+    public void ChangeToCyan() => HueChange(HueStyle.CYAN);
+    public void ChangeToYellow() => HueChange(HueStyle.YELLOW);
+    public void ChangeToColorless() => HueChange(HueStyle.COLORLESS);
 }

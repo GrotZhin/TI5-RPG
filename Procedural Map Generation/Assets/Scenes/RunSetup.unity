@@ -2581,11 +2581,23 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1480897340}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 28b53930cc296274585a31d0067dacdf, type: 2}
+        m_TargetAssemblyTypeName: HueVariables, Assembly-CSharp
+        m_MethodName: ChangeToYellow
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1480897340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2706,7 +2718,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1509461134}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 28b53930cc296274585a31d0067dacdf, type: 2}
+        m_TargetAssemblyTypeName: HueVariables, Assembly-CSharp
+        m_MethodName: ChangeToMagenta
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1509461134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3114,7 +3138,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2049191075}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 28b53930cc296274585a31d0067dacdf, type: 2}
+        m_TargetAssemblyTypeName: HueVariables, Assembly-CSharp
+        m_MethodName: ChangeToCyan
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2049191075
 MonoBehaviour:
   m_ObjectHideFlags: 0

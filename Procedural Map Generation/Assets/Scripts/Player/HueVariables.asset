@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 499e7a1da1225524ebd25b70454d9311, type: 3}
   m_Name: HueVariables
   m_EditorClassIdentifier: Assembly-CSharp::WeaponVariables
-  hue: 0
+  hue: 3
   UIElements:
     magenta:
-      color: {r: 1, g: 0.08235294, b: 0.5647059, a: 0}
+      color: {r: 1, g: 0.08235294, b: 0.5647059, a: 1}
       weapon: {fileID: -925570107, guid: 2e2fa7453c397b943ad27878bf4fee2a, type: 3}
       itemSlots: {fileID: 954577555, guid: 55ebace15d944684c9315bfed0cd1c3b, type: 3}
       screenRect: {fileID: 886216631, guid: 2e2fa7453c397b943ad27878bf4fee2a, type: 3}
     cyan:
-      color: {r: 0, g: 1, b: 1, a: 0}
+      color: {r: 0, g: 1, b: 1, a: 1}
       weapon: {fileID: -1502096621, guid: 2e2fa7453c397b943ad27878bf4fee2a, type: 3}
       itemSlots: {fileID: -781860351, guid: 55ebace15d944684c9315bfed0cd1c3b, type: 3}
       screenRect: {fileID: 315852759, guid: 2e2fa7453c397b943ad27878bf4fee2a, type: 3}

@@ -13,9 +13,15 @@ public class PlayerHueHandle : MonoBehaviour
     [SerializeField]
     GameObject[] scissors, bowNeedle, wheel;
 
-    void OnEnable()
+    void Awake()
     {
+        hueVariables.SetHue += SetHue;
         SetHue();
+    }
+
+    private void OnDestroy()
+    {
+        hueVariables.SetHue -= SetHue;
     }
 
     public void SetHue()
