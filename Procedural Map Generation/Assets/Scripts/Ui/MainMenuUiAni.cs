@@ -47,11 +47,14 @@ public class MainMenuUiAni : MonoBehaviour
 
     private bool OptionsisAni = false;
     private bool Credits = false;
+    private bool Licences = false;
     public GameObject CreditScreen;
+    public GameObject LicenceScreen;
 
     void Start()
     {
         if (Settings != null) Settings.SetActive(false);
+        
         buttonManager = GetComponent<UiButtonManager>();
         Time.timeScale = 1f;
 
@@ -116,6 +119,15 @@ public class MainMenuUiAni : MonoBehaviour
         {
            CreditScreen.SetActive(false); 
         }
+
+        if (Licences)
+        {
+            LicenceScreen.SetActive(true);
+        }
+        else
+        {
+           LicenceScreen.SetActive(false); 
+        }
     }
 
     public void OptionsToggle()
@@ -128,6 +140,11 @@ public class MainMenuUiAni : MonoBehaviour
     public void CreditsToggle()
     {
         Credits = !Credits; 
+    }
+
+    public void LicenceToggle()
+    {
+        Licences = !Licences; 
     }
 
     public void OptionsAni()
