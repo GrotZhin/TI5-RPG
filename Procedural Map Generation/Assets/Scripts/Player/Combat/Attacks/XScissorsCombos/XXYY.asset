@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92d024a72a3713747a4a5e2fe97ad073, type: 3}
   m_Name: XXYY
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  animationName: XXYY
-  force: 10
+  damage: 20
+  stanceDamage: 10
+  range: 0
   hitBox: 1
   left: 0
   both: 1
+  arrow: 0
+  hitStop: 0.05
+  stylePoints: 10

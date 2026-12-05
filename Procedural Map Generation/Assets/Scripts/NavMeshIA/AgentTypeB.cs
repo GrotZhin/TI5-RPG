@@ -1,5 +1,5 @@
-using System;
 using System.Collections;
+using Unity.VisualScripting;
 
 using UnityEngine;
 using UnityEngine.AI;
@@ -9,6 +9,10 @@ using UnityEngine.Events;
 public class AgentTypeB : Agent
 {
   [SerializeField] GameObject childPrefab;
+  [SerializeField] int childNumbers;
+  [SerializeField] float radius;
+  
+
 
   void Awake()
   {
@@ -55,12 +59,19 @@ public class AgentTypeB : Agent
   
   public override void Die(Agent agent)
   {
-    Debug.Log("rrr");
     agent.ChangeState(new DeathB(agent));
   }
   public void SummonChilds()
   {
-    Instantiate(childPrefab, transform.position, Quaternion.identity);
+    for(int i = 0; i < childNumbers; i++)
+    {
+      var circle = Random.insideUnitSphere * radius;
+      circle.y = 0;
+      Instantiate(childPrefab, transform.position + circle , Quaternion.identity, transform.parent);
+      
+    }
+    
+
   }
   }
 
