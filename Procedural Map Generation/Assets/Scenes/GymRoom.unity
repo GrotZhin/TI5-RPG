@@ -26868,11 +26868,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &993221124 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-  m_PrefabInstance: {fileID: 2075597927}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1007181269
 GameObject:
   m_ObjectHideFlags: 0
@@ -33698,7 +33693,9 @@ MonoBehaviour:
   droppedLoot: 0
   isDead: 0
   islandManager: {fileID: 0}
-  childPrefab: {fileID: 993221124}
+  childPrefab: {fileID: 2992015467690053832, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+  childNumbers: 0
+  radius: 0
 --- !u!1 &1398005494
 GameObject:
   m_ObjectHideFlags: 0
@@ -36244,6 +36241,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PelotitoV3
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 27033898599e53a43a3d2257157f71a7, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 03757bd4f1f8c76489ce0cf4afe3527b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -56020,67 +56021,6 @@ MonoBehaviour:
       x: 1
       y: 1
       z: 0
---- !u!1001 &2075597927
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 11.150295
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.2500296
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -6.629605
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -5726566980860373900, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: baafcecce97c15341989d7e954504ec0, type: 2}
-    - target: {fileID: 919132149155446097, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
-      propertyPath: m_Name
-      value: PelotitoV2
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
 --- !u!1 &2086739691
 GameObject:
   m_ObjectHideFlags: 0
@@ -58148,6 +58088,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0ffbd2adeddbc7445a5bfa8dd0fbdc98, type: 3}
+--- !u!1001 &6396158662947741397
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.150295
+      objectReference: {fileID: 0}
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.2500296
+      objectReference: {fileID: 0}
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.629605
+      objectReference: {fileID: 0}
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2507966900430146162, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992015467690053832, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_Name
+      value: PelotitoV2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992015467690053832, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 173596bb7e1ac22458b92641c3d249a3, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -58178,6 +58179,6 @@ SceneRoots:
   - {fileID: 1670627726}
   - {fileID: 1715250052}
   - {fileID: 60403003}
-  - {fileID: 2075597927}
+  - {fileID: 6396158662947741397}
   - {fileID: 1575121230}
   - {fileID: 211848774}
