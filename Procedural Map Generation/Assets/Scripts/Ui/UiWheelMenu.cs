@@ -22,7 +22,7 @@ public class UiWheelMenu : MonoBehaviour
 
     [Header("Buttons")]
     [SerializeField] private List<WheelOption> options = new List<WheelOption>();
-    [SerializeField] private int StartButton;        
+    static public int StartButton { get; set; }        
     [SerializeField] private bool LoopNav = false;   
     [SerializeField] private bool StartActive = true;
 
@@ -42,6 +42,7 @@ public class UiWheelMenu : MonoBehaviour
     [SerializeField] private RectTransform Pointer; 
     [SerializeField] private float ArrowMoveDur;
     [SerializeField] private Vector2 Offset;
+    [SerializeField] InputInfo inputInfo;
 
     void Awake()
     {
@@ -54,8 +55,12 @@ public class UiWheelMenu : MonoBehaviour
         baseAngles.Clear();
         foreach (WheelOption opt in options)
             baseAngles.Add(AngleOf(opt.button));
-
+        inputInfo.SetUi();
         SetupNavigation();
+    }
+    private void OnDestroy()
+    {
+        inputInfo.SetGameplay();
     }
 
     private float AngleOf(Button b)
@@ -119,6 +124,24 @@ public class UiWheelMenu : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(firstSelected);
         lastSelected = firstSelected;
         OnSelectionChanged(firstSelected, instant: true);
+    }
+
+    public void Initialize()
+    {
+        if (!StartActive || options.Count == 0) return;
+
+        int index = StartButton;
+        if (index < 0)
+        {
+            float best = float.MaxValue;
+            for (int i = 0; i < options.Count; i++)
+            {
+                float d = Mathf.Abs(RelativeAngle(options[i].button));
+                if (d < best) { best = d; index = i; }
+            }
+        }
+
+        Initialize(options[Mathf.Clamp(index, 0, options.Count - 1)].button.gameObject);
     }
 
     public void Deactivate()
