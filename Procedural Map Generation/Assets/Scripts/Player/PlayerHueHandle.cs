@@ -22,6 +22,7 @@ public class PlayerHueHandle : MonoBehaviour
     {
         var self = hueVariables.TaylaElements;
         var headMaterials = head.materials;
+        var legsMaterials = legs.materials;
 
         foreach (GameObject piece in scissors) piece.SetActive(false);
         foreach (GameObject piece in bowNeedle) piece.SetActive(false);
@@ -33,7 +34,9 @@ public class PlayerHueHandle : MonoBehaviour
                 upPiece.material = self.magenta.materials.upPiece;
                 bowPiece.material = self.magenta.materials.upPiece;
                 skirt.material = self.magenta.materials.skirt;
-                legs.material = self.magenta.materials.legs;
+                legsMaterials[0] = self.magenta.materials.legs;
+                legsMaterials[1] = self.magenta.materials.skirt;
+                legs.materials = legsMaterials;
                 headMaterials[3] = self.magenta.materials.eyes;
                 head.materials = headMaterials;
                 animator.runtimeAnimatorController = self.magenta.animatorController;
@@ -45,7 +48,9 @@ public class PlayerHueHandle : MonoBehaviour
                 upPiece.material = self.cyan.materials.upPiece;
                 bowPiece.material = self.cyan.materials.upPiece;
                 skirt.material = self.cyan.materials.skirt;
-                legs.material = self.cyan.materials.legs;
+                legsMaterials[0] = self.cyan.materials.legs;
+                legsMaterials[1] = self.cyan.materials.skirt;
+                legs.materials = legsMaterials;
                 headMaterials[3] = self.cyan.materials.eyes;
                 head.materials = headMaterials;
                 animator.runtimeAnimatorController = self.cyan.animatorController;
@@ -57,7 +62,9 @@ public class PlayerHueHandle : MonoBehaviour
                 upPiece.material = self.yellow.materials.upPiece;
                 bowPiece.material = self.yellow.materials.upPiece;
                 skirt.material = self.yellow.materials.skirt;
-                legs.material = self.yellow.materials.legs;
+                legsMaterials[0] = self.yellow.materials.legs;
+                legsMaterials[1] = self.yellow.materials.skirt;
+                legs.materials = legsMaterials;
                 headMaterials[3] = self.yellow.materials.eyes;
                 head.materials = headMaterials;
                 animator.runtimeAnimatorController = self.yellow.animatorController;
