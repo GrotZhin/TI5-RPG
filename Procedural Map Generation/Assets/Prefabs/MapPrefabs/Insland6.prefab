@@ -935,7 +935,7 @@ PrefabInstance:
     - target: {fileID: 1930445435516363349, guid: b88b2f03db16c124c880bdb220a3c709, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 701be4e75286ff14286cdb2f62a7f0bd, type: 2}
+      objectReference: {fileID: 2100000, guid: 4124964bcddefc94d85bda92346d2437, type: 2}
     - target: {fileID: 3817222309845141137, guid: b88b2f03db16c124c880bdb220a3c709, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -958,6 +958,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3817222309845141137, guid: b88b2f03db16c124c880bdb220a3c709, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2543887225402649215}
+    - targetCorrespondingSourceObject: {fileID: 3817222309845141137, guid: b88b2f03db16c124c880bdb220a3c709, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5637913424491677494}
   m_SourcePrefab: {fileID: 100100000, guid: b88b2f03db16c124c880bdb220a3c709, type: 3}
 --- !u!1 &4915758564485863939 stripped
 GameObject:
@@ -1013,6 +1016,18 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6681037884777033280, guid: b88b2f03db16c124c880bdb220a3c709, type: 3}
+--- !u!114 &5637913424491677494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6445698676943986837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa81abbe8cab3b4a9871b8e6a460308, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomWall
 --- !u!4 &7638244339202310639 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b88b2f03db16c124c880bdb220a3c709, type: 3}

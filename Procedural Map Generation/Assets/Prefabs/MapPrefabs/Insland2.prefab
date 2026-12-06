@@ -1286,6 +1286,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5335601853256353763, guid: 3cda6ca7f89061248b484b4fc3e8e12d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3575480632920261932}
+    - targetCorrespondingSourceObject: {fileID: 5335601853256353763, guid: 3cda6ca7f89061248b484b4fc3e8e12d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1904326827477647082}
   m_SourcePrefab: {fileID: 100100000, guid: 3cda6ca7f89061248b484b4fc3e8e12d, type: 3}
 --- !u!1 &2660736812199283346 stripped
 GameObject:
@@ -1314,6 +1317,18 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6206450301262281439, guid: 3cda6ca7f89061248b484b4fc3e8e12d, type: 3}
+--- !u!114 &1904326827477647082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2660736812199283346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa81abbe8cab3b4a9871b8e6a460308, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomWall
 --- !u!4 &7596924856668400282 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3cda6ca7f89061248b484b4fc3e8e12d, type: 3}

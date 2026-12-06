@@ -667,13 +667,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 966252038204547592, guid: 1b5622bdcc722f649a6e51eff5b0c538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2536992258319751671}
   m_SourcePrefab: {fileID: 100100000, guid: 1b5622bdcc722f649a6e51eff5b0c538, type: 3}
 --- !u!1 &907475240976563311 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 966252038204547592, guid: 1b5622bdcc722f649a6e51eff5b0c538, type: 3}
   m_PrefabInstance: {fileID: 143885353780207207}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2536992258319751671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 907475240976563311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa81abbe8cab3b4a9871b8e6a460308, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomWall
 --- !u!4 &3306061826452876804 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3179069923649433699, guid: 1b5622bdcc722f649a6e51eff5b0c538, type: 3}
