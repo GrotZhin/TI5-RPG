@@ -68,6 +68,7 @@ public class Agent : MonoBehaviour
         state?.Enter();
     }
     public virtual void Die(Agent agent) { }
+    public virtual void Walk(Agent agent) { }
     public void Remove()
     {
         Destroy(gameObject);

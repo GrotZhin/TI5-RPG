@@ -303,7 +303,7 @@ AnimatorStateMachine:
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: -6674455982550940324}
-    m_Position: {x: 190, y: 210, z: 0}
+    m_Position: {x: 270, y: 180, z: 0}
   m_AnyStateTransitions: []
   m_EntryTransitions: []
   m_StateMachineTransitions:
@@ -325,7 +325,7 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 4
     m_ConditionEvent: RandomHit
-    m_EventTreshold: 0.5
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 7442424037370946679}
   m_Solo: 0
@@ -393,7 +393,7 @@ AnimatorController:
     m_Controller: {fileID: 9100000}
   - m_Name: RandomHit
     m_Type: 1
-    m_DefaultFloat: 0
+    m_DefaultFloat: 0.5
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
@@ -477,7 +477,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78205439d818baa47940c1b83f698824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefineEnemySkill
-  skill: {fileID: 11400000, guid: b5501b9dad19a414bb2f633b1cd70657, type: 2}
+  skill: {fileID: 11400000, guid: 5a0d80aed5f07b049a1b7009380a3690, type: 2}
+  atackPoint: {fileID: 0}
 --- !u!1102 &2629377156944779545
 AnimatorState:
   serializedVersion: 6
@@ -515,7 +516,7 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 3
     m_ConditionEvent: RandomHit
-    m_EventTreshold: 0.5
+    m_EventTreshold: 0.1
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 3836823151647390657}
   m_Solo: 0
@@ -596,7 +597,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78205439d818baa47940c1b83f698824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefineEnemySkill
-  skill: {fileID: 11400000, guid: 59a0d80fe47db70448a9d03ec566599b, type: 2}
+  skill: {fileID: 11400000, guid: cc273d8473ee05d4db9e09357397beb8, type: 2}
+  atackPoint: {fileID: 0}
 --- !u!1102 &6231063799848948778
 AnimatorState:
   serializedVersion: 6

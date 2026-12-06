@@ -7,7 +7,7 @@ public class DeathB : IState
     Agent agent;
 
 
-    float time;
+ 
 
     public DeathB(Agent agent)
     {
@@ -19,7 +19,7 @@ public class DeathB : IState
     {
 
         agent.animator.SetTrigger("isDead");
-        time = 1;
+  
         agent.isDead = true;
         if (!agent.droppedLoot)
         {
@@ -41,8 +41,7 @@ public class DeathB : IState
         animator.GetCurrentAnimatorStateInfo(0).IsTag("Death"));
 
         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1);
-        if (agent is AgentTypeB agentB)
-            agentB.SummonChilds();
+      
         agent.Remove();
     }
 
