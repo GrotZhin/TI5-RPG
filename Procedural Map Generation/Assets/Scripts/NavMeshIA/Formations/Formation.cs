@@ -1,12 +1,11 @@
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.UIElements;
 
 
 public class Formation : ScriptableObject
 {
     public float radius;
-    public Transform target;
+    public Transform target => PlayerStats.Instance.transform;
 
     public virtual Vector3 GetPosition(Agent agent)
     {

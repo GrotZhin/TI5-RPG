@@ -35,7 +35,7 @@ public class EnemyStateMove: IState
         time = Random.Range(5, 10);
         
         //animator.SetBool("IsMoving", true);
-        agent.animator.SetBool("andar", true);
+        agent.animator.SetBool("walk", true);
     }
 
     public void Execute(float delta)
