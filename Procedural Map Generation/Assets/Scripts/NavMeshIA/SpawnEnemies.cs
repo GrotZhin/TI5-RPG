@@ -36,6 +36,7 @@ public class SpawnEnemies : MonoBehaviour
             var group = enemy.GetComponent<GroupFormation>();
             if(group.list.Count <= 0) continue;
            group.SetLeader();
+           
         }
         waveCount ++;
         

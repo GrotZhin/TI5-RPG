@@ -46,7 +46,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroupFormation
   list: []
   leader: {fileID: 0}
-  formation: {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  formation: {fileID: 0}
+  formationList:
+  - {fileID: 11400000, guid: dcfffa503544b5a4ca91bad10cfdfbb5, type: 2}
+  - {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  - {fileID: 11400000, guid: 6ff4145cf00148347b688495d6a5acda, type: 2}
+  - {fileID: 11400000, guid: 7b4b99b4c45e8684b90087410e446b5f, type: 2}
+  - {fileID: 11400000, guid: fde26b180a34feb4babcd3ceaaa11a42, type: 2}
 --- !u!1 &2440179865822022775
 GameObject:
   m_ObjectHideFlags: 0
@@ -93,7 +99,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroupFormation
   list: []
   leader: {fileID: 0}
-  formation: {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  formation: {fileID: 0}
+  formationList:
+  - {fileID: 11400000, guid: dcfffa503544b5a4ca91bad10cfdfbb5, type: 2}
+  - {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  - {fileID: 11400000, guid: 6ff4145cf00148347b688495d6a5acda, type: 2}
+  - {fileID: 11400000, guid: 7b4b99b4c45e8684b90087410e446b5f, type: 2}
+  - {fileID: 11400000, guid: fde26b180a34feb4babcd3ceaaa11a42, type: 2}
 --- !u!1 &3271165842484073336
 GameObject:
   m_ObjectHideFlags: 0
@@ -323,7 +335,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 5f61e480c56b13448979dbda4db07714, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: fbfedb292027f944fa5cfa0602b9874f, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &5176093417930626361
 GameObject:
@@ -371,7 +383,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroupFormation
   list: []
   leader: {fileID: 0}
-  formation: {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  formation: {fileID: 0}
+  formationList:
+  - {fileID: 11400000, guid: dcfffa503544b5a4ca91bad10cfdfbb5, type: 2}
+  - {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  - {fileID: 11400000, guid: 6ff4145cf00148347b688495d6a5acda, type: 2}
+  - {fileID: 11400000, guid: 7b4b99b4c45e8684b90087410e446b5f, type: 2}
+  - {fileID: 11400000, guid: fde26b180a34feb4babcd3ceaaa11a42, type: 2}
 --- !u!1 &5470694632454792670
 GameObject:
   m_ObjectHideFlags: 0
@@ -482,6 +500,7 @@ MonoBehaviour:
   list: []
   leader: {fileID: 7123845721141206334, guid: 63d309c87111c9343ae5a961bb481366, type: 3}
   formation: {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  formationList: []
 --- !u!114 &27352940555267293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -552,7 +571,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroupFormation
   list: []
   leader: {fileID: 0}
-  formation: {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  formation: {fileID: 0}
+  formationList:
+  - {fileID: 11400000, guid: dcfffa503544b5a4ca91bad10cfdfbb5, type: 2}
+  - {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  - {fileID: 11400000, guid: 6ff4145cf00148347b688495d6a5acda, type: 2}
+  - {fileID: 11400000, guid: 7b4b99b4c45e8684b90087410e446b5f, type: 2}
+  - {fileID: 11400000, guid: fde26b180a34feb4babcd3ceaaa11a42, type: 2}
 --- !u!1 &7895594891820842019
 GameObject:
   m_ObjectHideFlags: 0

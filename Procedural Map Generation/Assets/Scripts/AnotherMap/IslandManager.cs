@@ -32,11 +32,7 @@ public class IslandManager : MonoBehaviour
          Debug.Log("entrei na ilha");
     }
 
-    void LateUpdate()
-    {   
-      
-
-    }
+   
     public void CloseDoors()
     {
         Debug.Log("closeDoors");
