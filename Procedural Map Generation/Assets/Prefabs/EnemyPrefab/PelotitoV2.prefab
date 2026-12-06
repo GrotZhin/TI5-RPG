@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2648412307789388396
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5917366985617844517}
+  m_Layer: 0
+  m_Name: AtackPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5917366985617844517
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2648412307789388396}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.00911, z: 0.00552}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5890531520859267322}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2685464683656179097
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10,7 +41,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11.150295
+      value: 57.965336
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
       propertyPath: m_LocalPosition.y
@@ -18,7 +49,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.629605
+      value: -36.325302
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
       propertyPath: m_LocalRotation.w
@@ -66,7 +97,10 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: a7e7b9a763e4f2a4bb5229054df9a5f1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -793776117166109341, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 5917366985617844517}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
       insertIndex: -1
@@ -144,7 +178,9 @@ MonoBehaviour:
   droppedLoot: 0
   isDead: 0
   islandManager: {fileID: 0}
-  childPrefab: {fileID: 2992015467690053832}
+  childPrefab: {fileID: 6545663752556896540, guid: 9fe7bc260cc1f5349b7dbe674bc901e6, type: 3}
+  childNumbers: 4
+  radius: 5
 --- !u!114 &-9023886571002050801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,8 +208,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0de06e5f19fe53e40a0d24649828a2c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackCheck
-  attackPoint: {fileID: 6257603546753995050}
-  skill: {fileID: 11400000, guid: 29b4163364ada67428e8fec799bb1e39, type: 2}
+  attackPoint: {fileID: 5917366985617844517}
+  skill: {fileID: 11400000, guid: 1738d3df4f57b2b4c8025d3b612ca629, type: 2}
   layerMask:
     serializedVersion: 2
     m_Bits: 1024
@@ -219,9 +255,9 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.27518964
   m_Center: {x: 0, y: 0.53342223, z: 1.1081872}
---- !u!4 &6257603546753995050 stripped
+--- !u!4 &5890531520859267322 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -895135904084919117, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
+  m_CorrespondingSourceObject: {fileID: -793776117166109341, guid: 73b93cc4bfd3e7045adf7d3873c91c98, type: 3}
   m_PrefabInstance: {fileID: 2685464683656179097}
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &8371692869209968648 stripped

@@ -54,5 +54,9 @@ public class AgentTypeA : Agent
   {
     agent.ChangeState(new DeathA(agent));
   }
+     public override void Walk(Agent agent)
+  {
+    agent.ChangeState(new Walk(this));
+  }
 }
 

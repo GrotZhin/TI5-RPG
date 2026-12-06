@@ -8,10 +8,11 @@ public class trcarbone : MonoBehaviour
     {
         check.attackPoint = bone2;
     }
-    public void voltar()
-    {
-        check.attackPoint = bone1;
-    }
+  public void voltar()
+{
+
+    check.attackPoint = bone1;
+}
     public void rodar()
     {
         check.attackPoint = bone3;

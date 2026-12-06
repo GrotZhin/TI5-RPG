@@ -24,6 +24,7 @@ public class GiveDamage : IState
 
     public void Execute(float delta)
     {
+
         agent.agent.SetDestination(PlayerStats.Instance.transform.position);
         AnimatorStateInfo state = agent.animator.GetCurrentAnimatorStateInfo(0);
         if (agent.agent.remainingDistance <= agent.agent.stoppingDistance && !agent.agent.pathPending)
@@ -36,7 +37,8 @@ public class GiveDamage : IState
         }
         if (state.IsTag("Atk") && agent.animator.IsInTransition(0))
         {
-            agent.ChangeState(new Walk(agent));
+            agent.Walk(agent);
+
         }
 
 
@@ -44,7 +46,7 @@ public class GiveDamage : IState
 
     public void Exit()
     {
-
+        
 
     }
 }

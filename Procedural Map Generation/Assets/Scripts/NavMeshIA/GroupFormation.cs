@@ -14,29 +14,23 @@ public class GroupFormation : MonoBehaviour
         leader.isLeader = true;
         this.leader = leader;
     }
+
     public void Remove(Agent agent)
     {
         if (agent.isLeader)
         {
             if (list.Count <= 0)
             {
-            leader = null;
-            return;
+                leader = null;
+                return;
             } 
-                
-            leader.isLeader = true;
             leader = list[Random.Range(0, list.Count)];
+            leader.isLeader = true;
             list.Remove(agent);
         }
-
         else
-        
             list.Remove(agent);
-        
-        
-
     }
-
 
     void Update()
     {
@@ -44,7 +38,7 @@ public class GroupFormation : MonoBehaviour
         foreach (var agent in list)
         {
             if (Vector3.Distance(agent.transform.position, PlayerStats.Instance.transform.position) <= agent.agent.stoppingDistance)
-                if (agent.State is not GiveDamage)
+                if (agent.State is not GiveDamage && !agent.isDead)
                     agent.ChangeState(new GiveDamage(agent));
         }
     }

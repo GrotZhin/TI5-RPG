@@ -25,7 +25,7 @@ public class SpawnEnemies : MonoBehaviour
             var circle = Random.insideUnitSphere * radius;
             circle.y = 0;
             var rd = Random.Range(0, enemy.Length);
-            var pos = spawnPoints[Random.Range(0, spawnPoints.Length)];
+            var pos = spawnPoints[i % spawnPoints.Length];
 
             enemy[rd].islandManager = islandManager;
             islandManager.enemies.Add(Instantiate(enemy[rd], pos.position + circle, Quaternion.identity, pos));

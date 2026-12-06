@@ -18,7 +18,7 @@ public class EnemyStateIdleCa : IState
         time = 3;
         renderer.material.color = Color.gray;
         animator = agent.GetComponent<Animator>();
-        animator.SetBool("andar", false);
+        animator.SetBool("walk", false);
         Vector3 dirI = Random.insideUnitSphere;
         dirI.y = 0;
         agent.transform.forward = dirI;

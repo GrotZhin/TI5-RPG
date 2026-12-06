@@ -27,7 +27,7 @@ public class EnemyStateMoveCa: IState
         time = Random.Range(5, 10);
         animator = agent.GetComponent<Animator>();
         //animator.SetBool("IsMoving", true);
-        animator.SetBool("andar", true);
+        animator.SetBool("walk", true);
         agent.nav.SetDestination(agent.transform.position + (Random.insideUnitSphere * 5));
         
 

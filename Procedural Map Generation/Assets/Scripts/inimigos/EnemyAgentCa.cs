@@ -11,7 +11,7 @@ public class EnemyAgentCa : MonoBehaviour
     public float radius = 4.8f;
     public float vida = 0f;
     public SkinnedMeshRenderer renderer;
-    public SkillData s1, s2;
+    public EnemySkillData s1, s2;
     public NavMeshAgent nav;
     public EnemyAttackCheck check;
     public bool Lider = false;

@@ -56,9 +56,14 @@ public class AgentTypeB : Agent
 
 
   }
+   public override void Walk(Agent agent)
+  {
+    agent.ChangeState(new Walk(this));
+  }
   
   public override void Die(Agent agent)
   {
+    SummonChilds();
     agent.ChangeState(new DeathB(agent));
   }
   public void SummonChilds()

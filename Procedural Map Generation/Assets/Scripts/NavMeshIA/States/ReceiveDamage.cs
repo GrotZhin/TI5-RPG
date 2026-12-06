@@ -26,7 +26,6 @@ public class ReceiveDamage : IState
         breakStance = agent.stats.BreakStance(stance); 
         if (agent.isDead)
         {
-            Debug.Log($"Die em: {agent.GetType().Name} no objeto {agent.name}", agent);
             agent.Die(agent);
 
         }

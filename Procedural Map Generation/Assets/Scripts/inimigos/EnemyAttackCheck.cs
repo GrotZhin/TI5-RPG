@@ -7,7 +7,7 @@ public class EnemyAttackCheck : MonoBehaviour
 {
     public Transform attackPoint;
     public readonly HashSet<PlayerStats> alreadyHit = new HashSet<PlayerStats>();
-    public SkillData skill;
+    public EnemySkillData skill;
     [SerializeField] LayerMask layerMask;
 
     public void CheckCollision()

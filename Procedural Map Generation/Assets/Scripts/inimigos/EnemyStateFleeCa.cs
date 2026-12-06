@@ -27,7 +27,7 @@ public class EnemyStateFleeCa : IState
         chace = Random.Range(0, 100);
         time = Random.Range(5, 10);
         animator = agent.GetComponent<Animator>();
-        animator.SetBool("andar", true);
+        animator.SetBool("walk", true);
     }
 
     public void Execute(float delta)
