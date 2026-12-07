@@ -491,8 +491,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78205439d818baa47940c1b83f698824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefineEnemySkill
-  skill: {fileID: 0}
-  atackPoint: {fileID: 0}
+  skill: {fileID: 11400000, guid: 3e5a671e584e1744dab6a23a94f0a693, type: 2}
 --- !u!1101 &2608208490509357558
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -558,7 +557,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefineEnemySkill
   skill: {fileID: 0}
-  atackPoint: {fileID: 0}
 --- !u!1102 &4659583066106421820
 AnimatorState:
   serializedVersion: 6
@@ -599,8 +597,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78205439d818baa47940c1b83f698824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefineEnemySkill
-  skill: {fileID: 0}
-  atackPoint: {fileID: 0}
+  skill: {fileID: 11400000, guid: 3e5a671e584e1744dab6a23a94f0a693, type: 2}
 --- !u!1102 &6231063799848948778
 AnimatorState:
   serializedVersion: 6

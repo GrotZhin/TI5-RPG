@@ -71,7 +71,7 @@ Transform:
   m_GameObject: {fileID: 1502450469555180764}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -15, y: 0.5, z: -1}
+  m_LocalPosition: {x: -7.35, y: 0.5, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -91,7 +91,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroupFormation
   list: []
   leader: {fileID: 0}
-  formation: {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  formation: {fileID: 0}
+  formationList:
+  - {fileID: 11400000, guid: dcfffa503544b5a4ca91bad10cfdfbb5, type: 2}
+  - {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  - {fileID: 11400000, guid: 6ff4145cf00148347b688495d6a5acda, type: 2}
+  - {fileID: 11400000, guid: 7b4b99b4c45e8684b90087410e446b5f, type: 2}
+  - {fileID: 11400000, guid: fde26b180a34feb4babcd3ceaaa11a42, type: 2}
 --- !u!1 &2237870362221753973
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,7 +124,7 @@ Transform:
   m_GameObject: {fileID: 2237870362221753973}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12, y: 0.5, z: 12}
+  m_LocalPosition: {x: -3.47, y: 0.5, z: 2.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -138,7 +144,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroupFormation
   list: []
   leader: {fileID: 0}
-  formation: {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  formation: {fileID: 0}
+  formationList:
+  - {fileID: 11400000, guid: dcfffa503544b5a4ca91bad10cfdfbb5, type: 2}
+  - {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  - {fileID: 11400000, guid: 6ff4145cf00148347b688495d6a5acda, type: 2}
+  - {fileID: 11400000, guid: 7b4b99b4c45e8684b90087410e446b5f, type: 2}
+  - {fileID: 11400000, guid: fde26b180a34feb4babcd3ceaaa11a42, type: 2}
 --- !u!1 &3942396737730283573
 GameObject:
   m_ObjectHideFlags: 0
@@ -319,9 +331,8 @@ MonoBehaviour:
   enemy:
   - {fileID: 3475534842119047670, guid: 1b275226572b1c548887ab21135629c8, type: 3}
   - {fileID: 7123845721141206334, guid: 63d309c87111c9343ae5a961bb481366, type: 3}
-  - {fileID: 1818626182771490855, guid: f9f36f01df2e5c94bb85e9fd33c3ec25, type: 3}
-  min: 10
-  max: 20
+  min: 18
+  max: 27
   radius: 2
   spawnPoints:
   - {fileID: 107754106097942405}
@@ -540,7 +551,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroupFormation
   list: []
   leader: {fileID: 0}
-  formation: {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  formation: {fileID: 0}
+  formationList:
+  - {fileID: 11400000, guid: dcfffa503544b5a4ca91bad10cfdfbb5, type: 2}
+  - {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  - {fileID: 11400000, guid: 6ff4145cf00148347b688495d6a5acda, type: 2}
+  - {fileID: 11400000, guid: 7b4b99b4c45e8684b90087410e446b5f, type: 2}
+  - {fileID: 11400000, guid: fde26b180a34feb4babcd3ceaaa11a42, type: 2}
 --- !u!1 &7870781920455573568
 GameObject:
   m_ObjectHideFlags: 0
@@ -567,7 +584,7 @@ Transform:
   m_GameObject: {fileID: 7870781920455573568}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2, y: 0.5, z: 12.35542}
+  m_LocalPosition: {x: 0.26, y: 0.5, z: 6.27}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -587,7 +604,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroupFormation
   list: []
   leader: {fileID: 0}
-  formation: {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  formation: {fileID: 0}
+  formationList:
+  - {fileID: 11400000, guid: dcfffa503544b5a4ca91bad10cfdfbb5, type: 2}
+  - {fileID: 11400000, guid: 1849cb6541a1c984d96dd80ce51ce0a8, type: 2}
+  - {fileID: 11400000, guid: 6ff4145cf00148347b688495d6a5acda, type: 2}
+  - {fileID: 11400000, guid: 7b4b99b4c45e8684b90087410e446b5f, type: 2}
+  - {fileID: 11400000, guid: fde26b180a34feb4babcd3ceaaa11a42, type: 2}
 --- !u!1001 &476509491769547018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -718,6 +741,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Level.1 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6700098030766973515, guid: 705cbff2bfd3c314f9b66d93a3e67141, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f6d71ea35c7d1fc4287c50462af11612, type: 2}
     - target: {fileID: 6700098030766973515, guid: 705cbff2bfd3c314f9b66d93a3e67141, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
