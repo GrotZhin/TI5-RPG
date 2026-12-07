@@ -4,10 +4,10 @@ using UnityEngine.InputSystem;
 public class CheatManager : MonoBehaviour
 {
     public GameObject cubes;
-    bool isOn = false;
+    static bool isOn = false;
     void Start()
     {
-        
+        cubes.SetActive(isOn);
     }
 
     // Update is called once per frame
