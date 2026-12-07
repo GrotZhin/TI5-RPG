@@ -3890,67 +3890,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 204347225}
   m_CullTransparentMesh: 1
---- !u!1001 &211848774
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 14.192314
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.79
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -6.1055746
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -6907177403230049494, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: baafcecce97c15341989d7e954504ec0, type: 2}
-    - target: {fileID: 919132149155446097, guid: b800b433dbea54a489385d723023a2b3, type: 3}
-      propertyPath: m_Name
-      value: PelotitoV1 (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b800b433dbea54a489385d723023a2b3, type: 3}
 --- !u!1 &214718408
 GameObject:
   m_ObjectHideFlags: 0
@@ -33786,7 +33725,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: 5728c76394c906c4699e750d62745022, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -59462,4 +59401,3 @@ SceneRoots:
   - {fileID: 1715250052}
   - {fileID: 60403003}
   - {fileID: 6396158662947741397}
-  - {fileID: 211848774}
