@@ -90,7 +90,7 @@ public class Walk : IState
     }
     public void Execute(float delta)
     {
-
+        agent.agent.SetDestination(agent.group.formation.GetPosition(agent));
         SyncronizeAnimator();
     }
 
