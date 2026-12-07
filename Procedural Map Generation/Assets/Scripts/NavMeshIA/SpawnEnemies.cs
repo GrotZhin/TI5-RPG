@@ -4,12 +4,13 @@ using UnityEngine;
 public class SpawnEnemies : MonoBehaviour
 {
     [SerializeField] private Agent[] enemy;
-    [SerializeField] private int min;
-    [SerializeField] private int max;
+    [SerializeField] private int min = 18;
+    [SerializeField] private int max = 27;
     [SerializeField] private float radius;
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] IslandManager islandManager;
     int waveCount = 0;
+    
     void Start()
     {
         SpawnEnemy();
@@ -17,7 +18,7 @@ public class SpawnEnemies : MonoBehaviour
     public void SpawnEnemy()
     {
 
-        var count = Random.Range(min, max);
+       var count = Random.Range(min, max);
 
 
         for (int i = 0; i < count; i++)
@@ -45,5 +46,5 @@ public class SpawnEnemies : MonoBehaviour
         if(waveCount == 2)islandManager.hasAnotherWave = true;
     }
 
-
 }
+
