@@ -1,7 +1,13 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
+[ExecuteAlways]
 public class GrassSystem : MonoBehaviour
 {
     public enum SpawnMode { LayerObjects, Box }
@@ -73,7 +79,14 @@ public class GrassSystem : MonoBehaviour
     public Transform player;
     public float playerRadius = 1.5f;
 
+    [Header("Grama salva")]
+    [Tooltip("Arquivo com a grama gerada (criado pelo botao 'Gerar e salvar grama')")]
+    public TextAsset bakedData;
+    [HideInInspector] public int bakedCount;
+    [HideInInspector] public string bakedId;
+
     static readonly int PlayerPosId = Shader.PropertyToID("_GrassPlayerPos");
+    static readonly Collider[] overlapBuffer = new Collider[1];
 
     readonly List<Chunk> chunks = new List<Chunk>();
     readonly Dictionary<Vector2Int, Bucket> buckets = new Dictionary<Vector2Int, Bucket>();
@@ -84,45 +97,156 @@ public class GrassSystem : MonoBehaviour
     Plane[] planes = new Plane[6];
     int totalBlades;
 
+    public int BakedBladeCount { get { return bakedCount; } }
+
     void OnEnable()
     {
         if (sourceMaterial == null)
         {
             Debug.LogError("GrassSystem: falta o material", this);
-            enabled = false;
             return;
         }
 
-        mat = new Material(sourceMaterial) { enableInstancing = true };
+        mat = new Material(sourceMaterial) { enableInstancing = true, hideFlags = HideFlags.HideAndDontSave };
         mesh = BuildBladeMesh(bladeSegments, bladeWidth);
+        mesh.hideFlags = HideFlags.HideAndDontSave;
 
-        var sw = System.Diagnostics.Stopwatch.StartNew();
-        Generate();
-        sw.Stop();
+        LoadBaked();
 
         if (totalBlades == 0)
-            Debug.LogWarning("GrassSystem: nenhuma folha gerada, confere as layers", this);
-        else
-            Debug.Log(totalBlades + " folhas em " + chunks.Count + " chunks (" + sw.Elapsed.TotalSeconds.ToString("F1") + "s)", this);
+            Debug.LogWarning("GrassSystem: nao ha grama salva. Selecione o objeto e clique em 'Gerar e salvar grama'.", this);
 
         Shader.SetGlobalVector(PlayerPosId, new Vector4(0, -9999, 0, 0.001f));
     }
 
     void OnDisable()
     {
-        if (mat != null) Destroy(mat);
-        if (mesh != null) Destroy(mesh);
+        if (mat != null) DestroySafe(mat);
+        if (mesh != null) DestroySafe(mesh);
+        mat = null;
+        mesh = null;
         chunks.Clear();
     }
 
-    [ContextMenu("Regenerar grama")]
-    public void Generate()
+    static void DestroySafe(UnityEngine.Object o)
+    {
+        if (Application.isPlaying) Destroy(o);
+        else DestroyImmediate(o);
+    }
+
+    public byte[] GenerateAndPack()
+    {
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        Generate();
+        byte[] bytes = Pack();
+        bakedCount = totalBlades;
+        sw.Stop();
+        Debug.Log(totalBlades + " folhas em " + chunks.Count + " chunks (" + sw.Elapsed.TotalSeconds.ToString("F1") + "s)", this);
+        return bytes;
+    }
+
+    public void ClearBaked()
+    {
+        bakedData = null;
+        bakedCount = 0;
+        chunks.Clear();
+        totalBlades = 0;
+    }
+
+    byte[] Pack()
+    {
+        Matrix4x4 w2l = transform.worldToLocalMatrix;
+
+        using (var ms = new MemoryStream())
+        using (var bw = new BinaryWriter(ms))
+        {
+            bw.Write(chunks.Count);
+
+            foreach (var c in chunks)
+            {
+                int n = c.blades.Length;
+                var f = new float[n * 8];
+
+                for (int i = 0; i < n; i++)
+                {
+                    Matrix4x4 m = w2l * c.blades[i].objectToWorld;
+                    Vector3 p = m.GetColumn(3);
+                    Quaternion q = m.rotation;
+                    float w = m.lossyScale.x;
+
+                    int o = i * 8;
+                    f[o] = p.x; f[o + 1] = p.y; f[o + 2] = p.z;
+                    f[o + 3] = q.x; f[o + 4] = q.y; f[o + 5] = q.z; f[o + 6] = q.w;
+                    f[o + 7] = w;
+                }
+
+                var bytes = new byte[f.Length * 4];
+                Buffer.BlockCopy(f, 0, bytes, 0, bytes.Length);
+                bw.Write(n);
+                bw.Write(bytes);
+            }
+
+            bw.Flush();
+            return ms.ToArray();
+        }
+    }
+
+    void LoadBaked()
+    {
+        chunks.Clear();
+        totalBlades = 0;
+        if (bakedData == null) return;
+
+        Matrix4x4 l2w = transform.localToWorldMatrix;
+
+        using (var ms = new MemoryStream(bakedData.bytes))
+        using (var br = new BinaryReader(ms))
+        {
+            int chunkCount = br.ReadInt32();
+
+            for (int ci = 0; ci < chunkCount; ci++)
+            {
+                int n = br.ReadInt32();
+                byte[] bytes = br.ReadBytes(n * 32);
+                var f = new float[n * 8];
+                Buffer.BlockCopy(bytes, 0, f, 0, bytes.Length);
+
+                var blades = new Blade[n];
+                Vector3 min = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue);
+                Vector3 max = new Vector3(float.MinValue, float.MinValue, float.MinValue);
+
+                for (int i = 0; i < n; i++)
+                {
+                    int o = i * 8;
+                    var p = new Vector3(f[o], f[o + 1], f[o + 2]);
+                    var q = new Quaternion(f[o + 3], f[o + 4], f[o + 5], f[o + 6]);
+                    float w = f[o + 7];
+
+                    Matrix4x4 m = l2w * Matrix4x4.TRS(p, q, new Vector3(w, 1, w));
+                    blades[i].objectToWorld = m;
+
+                    Vector3 wp = m.GetColumn(3);
+                    min = Vector3.Min(min, wp);
+                    max = Vector3.Max(max, wp);
+                }
+
+                var bounds = new Bounds();
+                bounds.SetMinMax(min, max);
+                chunks.Add(new Chunk { bounds = bounds, blades = blades });
+                totalBlades += n;
+            }
+        }
+    }
+
+
+    void Generate()
     {
         chunks.Clear();
         buckets.Clear();
         coverCache.Clear();
         totalBlades = 0;
 
+        Physics.SyncTransforms();
         var rnd = new System.Random(seed);
 
         if (mode == SpawnMode.LayerObjects) ScatterOnLayerMeshes(rnd);
@@ -147,6 +271,7 @@ public class GrassSystem : MonoBehaviour
 
         foreach (MeshFilter mf in filters)
         {
+            if (mf.gameObject.scene != gameObject.scene) continue;
             if (!mf.gameObject.activeInHierarchy) continue;
             if ((groundMask.value & (1 << mf.gameObject.layer)) == 0) continue;
 
@@ -197,6 +322,7 @@ public class GrassSystem : MonoBehaviour
 
     void ScatterInBox(System.Random rnd)
     {
+        PhysicsScene ps = gameObject.scene.GetPhysicsScene();
         Vector3 center = transform.position;
         Vector3 min = new Vector3(center.x - areaSize.x * 0.5f, 0, center.z - areaSize.y * 0.5f);
         int total = Mathf.RoundToInt(density * areaSize.x * areaSize.y);
@@ -209,7 +335,7 @@ public class GrassSystem : MonoBehaviour
             float pz = min.z + (float)rnd.NextDouble() * areaSize.y;
             Vector3 start = new Vector3(px, center.y + rayHeight, pz);
 
-            if (!Physics.Raycast(start, Vector3.down, out RaycastHit hit, rayHeight * 2f,
+            if (!ps.Raycast(start, Vector3.down, out RaycastHit hit, rayHeight * 2f,
                     groundMask, QueryTriggerInteraction.Ignore)) continue;
             if (Vector3.Angle(hit.normal, Vector3.up) > maxSlope) continue;
 
@@ -221,8 +347,10 @@ public class GrassSystem : MonoBehaviour
     {
         if (blockerMask.value == 0) return false;
 
-        if (Physics.CheckSphere(p + Vector3.up * (blockerRadius + 0.1f), blockerRadius,
-                blockerMask, QueryTriggerInteraction.Collide))
+        PhysicsScene ps = gameObject.scene.GetPhysicsScene();
+
+        if (ps.OverlapSphere(p + Vector3.up * (blockerRadius + 0.1f), blockerRadius,
+                overlapBuffer, blockerMask, QueryTriggerInteraction.Collide) > 0)
             return true;
 
         if (skipCovered)
@@ -234,7 +362,7 @@ public class GrassSystem : MonoBehaviour
 
             if (!coverCache.TryGetValue(key, out bool covered))
             {
-                covered = Physics.Raycast(p + Vector3.up * coverHeight, Vector3.down, coverHeight - 0.2f,
+                covered = ps.Raycast(p + Vector3.up * coverHeight, Vector3.down, out RaycastHit _, coverHeight - 0.2f,
                     blockerMask, QueryTriggerInteraction.Collide);
                 coverCache[key] = covered;
             }
@@ -266,6 +394,7 @@ public class GrassSystem : MonoBehaviour
         totalBlades++;
     }
 
+
     void FindPlayer()
     {
         if (player != null) return;
@@ -279,11 +408,21 @@ public class GrassSystem : MonoBehaviour
 
     void Update()
     {
+        if (!Application.isPlaying && transform.hasChanged)
+        {
+            transform.hasChanged = false;
+            LoadBaked();
+        }
 
-        Camera cam = Camera.main;
+        Camera cam = Application.isPlaying ? Camera.main : null;
+#if UNITY_EDITOR
+        if (!Application.isPlaying && SceneView.lastActiveSceneView != null)
+            cam = SceneView.lastActiveSceneView.camera;
+#endif
         if (cam == null || mat == null) return;
 
-        FindPlayer();
+        if (Application.isPlaying) FindPlayer();
+
         mat.SetFloat("_Height", grassHeight);
         mat.SetFloat("_HeightVariation", heightVariation);
         mat.SetFloat("_WindStrength", windStrength);
