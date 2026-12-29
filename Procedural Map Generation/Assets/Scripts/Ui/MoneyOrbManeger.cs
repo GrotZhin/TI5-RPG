@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using FMODUnity;
 public class MoneyOrbManager : MonoBehaviour
 {
     public static MoneyOrbManager Instance { get; private set; }
@@ -14,7 +15,7 @@ public class MoneyOrbManager : MonoBehaviour
     [SerializeField] int maxActiveOrbs = 150;
     [SerializeField] int prewarm = 40;
 
-    [Header("Explosão")]
+    [Header("Explosï¿½o")]
     [SerializeField] float burstSpeed = 5f;
     [SerializeField] float burstUp = 6f;
     [SerializeField] float gravity = 25f;
@@ -22,7 +23,7 @@ public class MoneyOrbManager : MonoBehaviour
     [SerializeField] LayerMask groundMask = ~0;
     [SerializeField] float groundOffset = 0.15f;
 
-    [Header("Atração ao player")]
+    [Header("Atraï¿½ï¿½o ao player")]
     [SerializeField] Vector2 magnetDelay = new Vector2(0.45f, 0.8f);
     [SerializeField] float startSpeed = 6f;
     [SerializeField] float maxSpeed = 35f;
@@ -30,12 +31,13 @@ public class MoneyOrbManager : MonoBehaviour
     [SerializeField] float collectRadius = 0.6f;
     [SerializeField] float targetHeight = 1f;
 
-    [Header("Bônus de estilo")]
+    [Header("Bï¿½nus de estilo")]
     [SerializeField] float styleBonusPerRank = 0.1f;
 
     [Header("Feedback")]
     [SerializeField] bool showPopup = true;
     [SerializeField] float popupDelay = 0.4f;
+    [SerializeField] private EventReference CollectCoin;
 
     class Orb
     {
@@ -180,7 +182,7 @@ public class MoneyOrbManager : MonoBehaviour
     void Collect(int index)
     {
         Orb o = active[index];
-
+        AudioManager.instance.PlayOneShot(CollectCoin,o.t.gameObject.transform.position);
         GiveCoins(o.value);
         pendingCoins += o.value;
         popupTimer = popupDelay;

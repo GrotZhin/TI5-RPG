@@ -9624,6 +9624,13 @@ MonoBehaviour:
   styleBonusPerRank: 0.1
   showPopup: 1
   popupDelay: 0.4
+  CollectCoin:
+    Guid:
+      Data1: -1586856941
+      Data2: 1225344547
+      Data3: 1643740346
+      Data4: -880709543
+    Path: event:/CoinCollectEvent
 --- !u!4 &607724951
 Transform:
   m_ObjectHideFlags: 0
@@ -22708,6 +22715,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 750391858}
   m_CullTransparentMesh: 1
+--- !u!1 &769881473
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 769881475}
+  - component: {fileID: 769881474}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &769881474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769881473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec2ee8290fe46054aaab9a8dec7970e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+--- !u!4 &769881475
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769881473}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.21111, y: 4.61782, z: -1.91365}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &784792043
 GameObject:
   m_ObjectHideFlags: 0
@@ -30183,6 +30234,7 @@ GameObject:
   - component: {fileID: 1233767066}
   - component: {fileID: 1233767069}
   - component: {fileID: 1233767070}
+  - component: {fileID: 1233767071}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -30340,6 +30392,20 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &1233767071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233767065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 2132321138}
 --- !u!1 &1246748609
 GameObject:
   m_ObjectHideFlags: 0
@@ -59593,3 +59659,4 @@ SceneRoots:
   - {fileID: 1715250052}
   - {fileID: 60403003}
   - {fileID: 6396158662947741397}
+  - {fileID: 769881475}
