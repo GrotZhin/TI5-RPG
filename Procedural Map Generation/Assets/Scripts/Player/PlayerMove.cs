@@ -21,7 +21,7 @@ public class PlayerMove : MonoBehaviour
     [Tooltip("Velocidade de giro pra encarar o alvo travado")]
     [SerializeField] private float faceTargetRotationSpeed = 18f;
     private Transform lockedTarget;
-
+    
     // [SAVE-INTEGRATION] custos de estamina (PlayerStats)
     [Header("Estamina (PlayerStats)")]
     [SerializeField] private float jumpStaminaCost = 15f;
@@ -42,6 +42,13 @@ public class PlayerMove : MonoBehaviour
     float gravityMultiplier = 1;
     float rotationMultiplier = 1;
     float dashCooldown = 0;
+
+    [Header("Heel Steps SFX")]
+    [Tooltip("Intervalo mínimo entre passos (evita som duplicado quando o blend tree mistura andar/correr)")]
+    [SerializeField] private float stepMinInterval = 0.12f;
+    [Tooltip("Abaixo disso de Input Magnitude, não toca passo (evita som no idle/transição)")]
+    [SerializeField] private float stepMinInput = 0.1f;
+    private float lastStepTime = -1f;
 
     void Awake()
     {
@@ -210,6 +217,21 @@ public class PlayerMove : MonoBehaviour
             animator.SetBool("IsMoving", false);
         }
     }
+        #region FootStepsSFX
+    public void heelwalk1() => PlayHeelStep();
+    public void heelwalk2() => PlayHeelStep();
+
+    private void PlayHeelStep()
+    {
+        if (cc == null || !cc.isGrounded) return;
+        if (moveInput.sqrMagnitude < stepMinInput * stepMinInput) return;
+        if (Time.time - lastStepTime < stepMinInterval) return;
+        if (AudioManager.instance == null || FmodEvents.instance == null) return;
+
+        lastStepTime = Time.time;
+        AudioManager.instance.PlayOneShot(FmodEvents.instance.HeelWalk, transform.position);
+    }
+    #endregion
 
     void MoveLocked(float deltaTime)
     {

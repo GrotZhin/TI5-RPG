@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{8348d6dc-e9e4-42fc-95a8-5c8ba3bd05c6}">
+		<property name="name">
+			<value>HeelFootsteps</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1bbc3a05-86d3-4610-aa64-1a492a5bd0dc}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{97666f38-1303-421e-9ed2-dec2288efc1e}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{97666f38-1303-421e-9ed2-dec2288efc1e}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Default</value>
+			<value>Grass</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

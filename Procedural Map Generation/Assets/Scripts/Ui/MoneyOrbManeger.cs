@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using FMODUnity;
 public class MoneyOrbManager : MonoBehaviour
 {
     public static MoneyOrbManager Instance { get; private set; }
@@ -37,7 +36,6 @@ public class MoneyOrbManager : MonoBehaviour
     [Header("Feedback")]
     [SerializeField] bool showPopup = true;
     [SerializeField] float popupDelay = 0.4f;
-    [SerializeField] private EventReference CollectCoin;
 
     class Orb
     {
@@ -182,7 +180,7 @@ public class MoneyOrbManager : MonoBehaviour
     void Collect(int index)
     {
         Orb o = active[index];
-        AudioManager.instance.PlayOneShot(CollectCoin,o.t.gameObject.transform.position);
+        AudioManager.instance.PlayOneShot(FmodEvents.instance.CollectCoin,o.t.gameObject.transform.position);
         GiveCoins(o.value);
         pendingCoins += o.value;
         popupTimer = popupDelay;
