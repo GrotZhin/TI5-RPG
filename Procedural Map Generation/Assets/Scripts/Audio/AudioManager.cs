@@ -1,8 +1,13 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using FMODUnity;
 using FMOD.Studio;
 public class AudioManager : MonoBehaviour
 {
+    [Header("Eventos")]
+    [SerializeField] private FmodEvents events;
+    public FmodEvents Events => events;
+
     [Header("Volume")]
    // [Range(0,1)]
    // public float MasterVolume =1;
@@ -13,17 +18,47 @@ public class AudioManager : MonoBehaviour
     //private Bus MasterBus;
     private Bus MusicBus;
     private Bus SfxBus;
+
+    [Header("Track Sounds")]
+    [SerializeField] private string lobby;
+    private EventInstance TrackInstance;
+    private FMOD.GUID CurrentTrack;
+    private EventInstance PauseInstance;
+
    public static AudioManager instance{get;private set;}
 
     private void Awake()
     {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         instance = this;
+        transform.SetParent(null);
+        DontDestroyOnLoad(gameObject);
 
        // MasterBus = RuntimeManager.GetBus("bus:/");
         MusicBus = RuntimeManager.GetBus("bus:/Music");
         SfxBus = RuntimeManager.GetBus("bus:/SFX");
     }
-    
+
+    private void OnEnable()
+    {
+        if (instance == this) SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+    private void OnDestroy()
+    {
+        if (instance != this) return;
+
+        SetPaused(false);
+        StopTrackSound();
+    }
     private void Update()
     {
         //MasterBus.setVolume(MasterVolume);
@@ -36,5 +71,58 @@ public class AudioManager : MonoBehaviour
         RuntimeManager.PlayOneShot(sound,worldPos);
     }
 
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (mode == LoadSceneMode.Additive) return;
 
+        SetPaused(false); // nao leva o abafado pra outra cena
+
+        if (scene.name == lobby)
+            PlayTrackSound(events.LobbyST);
+        else
+            StopTrackSound();
+    }
+
+    public void PlayTrackSound(EventReference music)
+    {
+        if (TrackInstance.isValid() && CurrentTrack.Equals(music.Guid)) return;
+
+        StopTrackSound();
+        CurrentTrack= music.Guid;
+        TrackInstance = RuntimeManager.CreateInstance(music);
+        TrackInstance.start();
+    }
+
+    public void StopTrackSound()
+    {
+        if (!TrackInstance.isValid()) return;
+
+        TrackInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        TrackInstance.release();
+        TrackInstance.clearHandle();
+    }
+    public void SetTrackLayer(string parameterName, float value)
+    {
+        if (TrackInstance.isValid())
+            TrackInstance.setParameterByName(parameterName, value);
+    }
+
+    public void SetPaused(bool paused)
+    {
+        if (paused)
+        {
+            if (PauseInstance.isValid()) return;
+
+            PauseInstance = RuntimeManager.CreateInstance(events.PauseSnapshot);
+            PauseInstance.start();
+        }
+        else
+        {
+            if (!PauseInstance.isValid()) return;
+
+            PauseInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            PauseInstance.release();
+            PauseInstance.clearHandle();
+        }
+    }
 }

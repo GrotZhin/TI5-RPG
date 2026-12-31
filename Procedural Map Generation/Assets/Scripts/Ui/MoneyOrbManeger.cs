@@ -108,6 +108,7 @@ public class MoneyOrbManager : MonoBehaviour
             o.t.localScale = Vector3.zero;
             o.t.gameObject.SetActive(true);
             active.Add(o);
+            AudioManager.instance.PlayOneShot(AudioManager.instance.Events.CoinSpawn, o.t.position);
         }
     }
 
@@ -180,7 +181,7 @@ public class MoneyOrbManager : MonoBehaviour
     void Collect(int index)
     {
         Orb o = active[index];
-        AudioManager.instance.PlayOneShot(FmodEvents.instance.CollectCoin,o.t.gameObject.transform.position);
+        AudioManager.instance.PlayOneShot(AudioManager.instance.Events.CollectCoin, o.t.position);
         GiveCoins(o.value);
         pendingCoins += o.value;
         popupTimer = popupDelay;

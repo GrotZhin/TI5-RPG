@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e034226d86a36d42bef8f106cb13738, type: 3}
+  m_Name: FmodEvents
+  m_EditorClassIdentifier: Assembly-CSharp::FmodEvents
+  <HeelWalk>k__BackingField:
+    Guid:
+      Data1: -242623732
+      Data2: 1295305119
+      Data3: 688603583
+      Data4: 423977993
+    Path: event:/TaylaMoviment/HeelWalk
+  <Jump>k__BackingField:
+    Guid:
+      Data1: -300714634
+      Data2: 1296958604
+      Data3: 839614348
+      Data4: 1694253623
+    Path: event:/TaylaMoviment/Jump
+  <Fallback>k__BackingField:
+    Guid:
+      Data1: 930407100
+      Data2: 1281796926
+      Data3: -1814670932
+      Data4: -1365090860
+    Path: event:/TaylaMoviment/FallBack
+  <CollectCoin>k__BackingField:
+    Guid:
+      Data1: -1586856941
+      Data2: 1225344547
+      Data3: 1643740346
+      Data4: -880709543
+    Path: event:/General/CoinCollectEvent
+  <CoinSpawn>k__BackingField:
+    Guid:
+      Data1: -1308850242
+      Data2: 1079552246
+      Data3: 283820455
+      Data4: 72842778
+    Path: event:/General/CoinSpawn
+  <LobbyST>k__BackingField:
+    Guid:
+      Data1: 1464741225
+      Data2: 1243301464
+      Data3: -1779910977
+      Data4: 1660051566
+    Path: event:/ST/Lobby
+  <PauseSnapshot>k__BackingField:
+    Guid:
+      Data1: 930146378
+      Data2: 1257856291
+      Data3: 274523836
+      Data4: -1797730153
+    Path: snapshot:/Pause

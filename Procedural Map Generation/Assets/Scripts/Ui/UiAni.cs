@@ -148,8 +148,8 @@ public class UiAni : MonoBehaviour
 
     public void UIIntro()
     {
-        if (isOutroPlaying) return; 
-        
+        if (isOutroPlaying) return;
+        if (AudioManager.instance != null) AudioManager.instance.SetPaused(true);
         UiCG.DOKill();
         if (Input != null) Input.SwitchCurrentActionMap("UI");
         UiCG.alpha = 0;
@@ -164,7 +164,7 @@ public class UiAni : MonoBehaviour
     {
         if (isOutroPlaying) return; 
         isOutroPlaying = true;
-
+        if (AudioManager.instance != null) AudioManager.instance.SetPaused(false);
         UiCG.DOKill();
         options = false;
         OptionsAni();
@@ -298,10 +298,12 @@ public class UiAni : MonoBehaviour
     public void BoolOffSound() { }
     public void ExitToMenu()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
     }
     public void ExitToLobby()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("Lobby");
     }
 

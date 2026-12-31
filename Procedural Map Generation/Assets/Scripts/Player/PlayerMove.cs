@@ -223,16 +223,29 @@ public class PlayerMove : MonoBehaviour
 
     private void PlayHeelStep()
     {
-        if (cc == null || !cc.isGrounded) return;
-        if (moveInput.sqrMagnitude < stepMinInput * stepMinInput) return;
-        if (Time.time - lastStepTime < stepMinInterval) return;
-        if (AudioManager.instance == null || FmodEvents.instance == null) return;
+    if (cc == null || !cc.isGrounded) return;
+    if (moveInput.sqrMagnitude < stepMinInput * stepMinInput) return;
+    if (Time.time - lastStepTime < stepMinInterval) return;
+    if (AudioManager.instance == null) return;
 
-        lastStepTime = Time.time;
-        AudioManager.instance.PlayOneShot(FmodEvents.instance.HeelWalk, transform.position);
+    lastStepTime = Time.time;
+    AudioManager.instance.PlayOneShot(AudioManager.instance.Events.HeelWalk, transform.position);
     }
     #endregion
+    #region JumpFallSFX
 
+    public void jumpSound()
+    {
+        if (AudioManager.instance == null) return;
+        AudioManager.instance.PlayOneShot(AudioManager.instance.Events.Jump, transform.position);
+    }
+
+    public void fallback()
+    {
+        if (AudioManager.instance == null) return;
+        AudioManager.instance.PlayOneShot(AudioManager.instance.Events.Fallback, transform.position);
+    }
+    #endregion
     void MoveLocked(float deltaTime)
     {
         moveDir = moveInput;
