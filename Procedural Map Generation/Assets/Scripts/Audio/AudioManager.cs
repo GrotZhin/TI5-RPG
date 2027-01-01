@@ -42,6 +42,10 @@ public class AudioManager : MonoBehaviour
        // MasterBus = RuntimeManager.GetBus("bus:/");
         MusicBus = RuntimeManager.GetBus("bus:/Music");
         SfxBus = RuntimeManager.GetBus("bus:/SFX");
+
+        // carrega o que foi salvo; na primeira vez usa o valor do Inspector
+        MusicVolume = PlayerPrefs.GetFloat("MusicVolume", MusicVolume);
+        SfxVolume = PlayerPrefs.GetFloat("SfxVolume", SfxVolume);
     }
 
     private void OnEnable()
@@ -56,6 +60,7 @@ public class AudioManager : MonoBehaviour
     {
         if (instance != this) return;
 
+        SaveVolumes();
         SetPaused(false);
         StopTrackSound();
     }
@@ -69,6 +74,15 @@ public class AudioManager : MonoBehaviour
     public void PlayOneShot(EventReference sound,Vector3 worldPos)
     {
         RuntimeManager.PlayOneShot(sound,worldPos);
+    }
+
+    public void PlayOneShotWithParam(EventReference sound, Vector3 worldPos, string paramName, float paramValue)
+    {
+    EventInstance instance = RuntimeManager.CreateInstance(sound);
+    instance.set3DAttributes(RuntimeUtils.To3DAttributes(worldPos));
+    instance.setParameterByName(paramName, paramValue);
+    instance.start();
+    instance.release();
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -120,9 +134,19 @@ public class AudioManager : MonoBehaviour
         {
             if (!PauseInstance.isValid()) return;
 
+            SaveVolumes();
             PauseInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             PauseInstance.release();
             PauseInstance.clearHandle();
         }
+    }
+
+    private void OnApplicationQuit() => SaveVolumes();
+
+    public void SaveVolumes()
+    {
+        PlayerPrefs.SetFloat("MusicVolume", MusicVolume);
+        PlayerPrefs.SetFloat("SfxVolume", SfxVolume);
+        PlayerPrefs.Save();
     }
 }

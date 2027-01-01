@@ -2832,6 +2832,10 @@ PrefabInstance:
       propertyPath: lockOnSystem
       value: 
       objectReference: {fileID: 260316782}
+    - target: {fileID: 4334443352578714119, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
+      propertyPath: groundLayer.m_Bits
+      value: 4096
+      objectReference: {fileID: 0}
     - target: {fileID: 4345056455701638146, guid: f58fab68e14aca541bd59f3a3e2f1347, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -7369,7 +7373,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1807970279642858887, guid: 87d511be1bc1fed47887f9e4811e680f, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 2147483647
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -1695386897620489773, guid: 87d511be1bc1fed47887f9e4811e680f, type: 3}
       propertyPath: m_Layer

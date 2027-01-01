@@ -49,6 +49,8 @@ public class PlayerMove : MonoBehaviour
     [Tooltip("Abaixo disso de Input Magnitude, não toca passo (evita som no idle/transição)")]
     [SerializeField] private float stepMinInput = 0.1f;
     private float lastStepTime = -1f;
+    [Header("Surface Sound ChangeDetection")]
+    [SerializeField] private LayerMask groundLayer = ~0;
 
     void Awake()
     {
@@ -217,20 +219,42 @@ public class PlayerMove : MonoBehaviour
             animator.SetBool("IsMoving", false);
         }
     }
-        #region FootStepsSFX
+    #region FootStepsSFX
     public void heelwalk1() => PlayHeelStep();
     public void heelwalk2() => PlayHeelStep();
 
-    private void PlayHeelStep()
+    private float GetSurfaceParameter()
+{
+    Vector3 origin = transform.position + Vector3.up * 0.2f;
+    if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 0.3f, groundLayer, QueryTriggerInteraction.Ignore))
     {
+    if (hit.collider.TryGetComponent<Renderer>(out var rend) && rend.sharedMaterial != null)
+        {
+        if (rend.sharedMaterial.name.StartsWith("Mat_GreenGrass"))
+         {
+             return 1f;
+        }
+        }
+    }
+    return 0f;
+}
+    private void PlayHeelStep()
+{
     if (cc == null || !cc.isGrounded) return;
     if (moveInput.sqrMagnitude < stepMinInput * stepMinInput) return;
     if (Time.time - lastStepTime < stepMinInterval) return;
     if (AudioManager.instance == null) return;
 
     lastStepTime = Time.time;
-    AudioManager.instance.PlayOneShot(AudioManager.instance.Events.HeelWalk, transform.position);
-    }
+
+    float surfaceValue = GetSurfaceParameter();
+    AudioManager.instance.PlayOneShotWithParam(
+        AudioManager.instance.Events.HeelWalk,
+        transform.position,
+        "HeelFootsteps",
+        surfaceValue
+    );
+}
     #endregion
     #region JumpFallSFX
 

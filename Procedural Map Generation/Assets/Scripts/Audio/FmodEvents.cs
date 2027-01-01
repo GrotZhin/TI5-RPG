@@ -20,6 +20,9 @@ public class FmodEvents : ScriptableObject
     [field: SerializeField] public EventReference ZipperForward { get; private set; }
     [field: SerializeField] public EventReference ZipperBack { get; private set; }
 
+    [field: Header("Ambiente SFX")]
+    [field: SerializeField] public EventReference BarrierLoop { get; private set; }
+    
     [field: Header("Track Sounds")]
     [field: SerializeField] public EventReference LobbyST { get; private set; }
 

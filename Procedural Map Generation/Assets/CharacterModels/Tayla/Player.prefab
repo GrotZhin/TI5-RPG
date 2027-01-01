@@ -9870,50 +9870,6 @@ MonoBehaviour:
   popSizeStart: 5
   popLettersStart: 8
   popEase: 34
---- !u!1 &3732953882755752030
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7745000139462179149}
-  - component: {fileID: 6154687834029321733}
-  m_Layer: 10
-  m_Name: TaylaMovSFX
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7745000139462179149
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3732953882755752030}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1999285727235750455}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6154687834029321733
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3732953882755752030}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45febd622f786c34a84ede0c84637767, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TaylaMovSFX
 --- !u!1 &3793690587815899080
 GameObject:
   m_ObjectHideFlags: 0
@@ -22118,9 +22074,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 954e723ab5f74464fa235fa3c58e3ee4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9220008544165689143}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 954e723ab5f74464fa235fa3c58e3ee4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7745000139462179149}
     - targetCorrespondingSourceObject: {fileID: 7244259696827933518, guid: 954e723ab5f74464fa235fa3c58e3ee4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4740252280615487854}
@@ -22456,7 +22409,11 @@ MonoBehaviour:
   dashAir: 1
   jumpHeight: 3.9
   jumpTime: 0.6
-  taylamovSFX: {fileID: 6154687834029321733}
+  stepMinInterval: 0.12
+  stepMinInput: 0.1
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 4096
 --- !u!143 &8919949567253215178
 CharacterController:
   m_ObjectHideFlags: 0

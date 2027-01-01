@@ -41,10 +41,10 @@ MonoBehaviour:
   Path: ../FmodProject&Files/AudioManager/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639343420048158147
+  lastModified: 639343984995078376
   FileSizes:
   - Name: Desktop
-    Value: 1526
+    Value: 1592
   Exists: 1
 --- !u!114 &-8038176157163344474
 MonoBehaviour:
@@ -155,6 +155,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-4075555246546430377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/PauseMenu/ButtonSelect
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/PauseMenu/ButtonSelect
+  Guid:
+    Data1: -1940624643
+    Data2: 1266621416
+    Data3: 222440377
+    Data4: -664237493
+  Banks:
+  - {fileID: 4275753627977393342}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-3942086496118527793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229,15 +256,16 @@ MonoBehaviour:
   - {fileID: 6157046735487926458}
   - {fileID: -6446588029205401127}
   - {fileID: 8055186041345552154}
-  - {fileID: 5023980823158930440}
   - {fileID: 815561106662513732}
   - {fileID: -8038176157163344474}
+  - {fileID: 3746947338317493920}
+  - {fileID: -4075555246546430377}
   EditorParameters: []
   MasterBanks:
   - {fileID: 3168751291839564309}
   StringsBanks:
   - {fileID: -8205419574430702317}
-  cacheTime: 639343437089849204
+  cacheTime: 639344042198256567
   cacheVersion: 131638
 --- !u!114 &395890984090499960
 MonoBehaviour:
@@ -335,11 +363,38 @@ MonoBehaviour:
   Path: ../FmodProject&Files/AudioManager/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639343420048122961
+  lastModified: 639343984995058258
   FileSizes:
   - Name: Desktop
     Value: 4518
   Exists: 1
+--- !u!114 &3746947338317493920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/General/BarrierWall
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/General/BarrierWall
+  Guid:
+    Data1: -2025238278
+    Data2: 1299347038
+    Data3: -1801670514
+    Data4: -614250678
+  Banks:
+  - {fileID: 4275753627977393342}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 5763
 --- !u!114 &4275753627977393342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,38 +410,11 @@ MonoBehaviour:
   Path: ../FmodProject&Files/AudioManager/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639343437089849204
+  lastModified: 639344042198256567
   FileSizes:
   - Name: Desktop
-    Value: 228544
+    Value: 467136
   Exists: 1
---- !u!114 &5023980823158930440
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/UI/PauseMenu/Options/ButtonSelect
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/UI/PauseMenu/Options/ButtonSelect
-  Guid:
-    Data1: -1940624643
-    Data2: 1266621416
-    Data3: 222440377
-    Data4: -664237493
-  Banks:
-  - {fileID: 4275753627977393342}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &6157046735487926458
 MonoBehaviour:
   m_ObjectHideFlags: 0
