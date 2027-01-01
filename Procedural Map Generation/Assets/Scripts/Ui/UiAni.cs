@@ -212,9 +212,8 @@ public class UiAni : MonoBehaviour
                 Settings.SetActive(true);
             }
 
-            // --- TURBO SPIN INTRO ---
+            AudioManager.instance.PlayOneShot(AudioManager.instance.Events.OptionsOpen, transform.position);
             OptionsGroup.localScale = Vector3.zero;
-            // Começa girado em -180 graus (meia volta completa) para dar o efeito de twist
             OptionsGroup.localRotation = Quaternion.Euler(0, 0, -180f); 
             animSeq.Join(SchemesGroup.DOFade(0f, 0.2f));        
             animSeq.Join(OptionsCG.DOFade(1f, 0.4f));
@@ -243,6 +242,11 @@ public class UiAni : MonoBehaviour
         }
         else
         {
+            if (Settings != null && Settings.activeSelf && AudioManager.instance != null)
+            {
+                AudioManager.instance.PlayOneShot(AudioManager.instance.Events.OptionsClose, transform.position);
+            }
+           
             animSeq.Join(SchemesGroup.DOFade(1f, 0.2f));
             
            animSeq.Join(OptionsCG.DOFade(0f, 0.4f));

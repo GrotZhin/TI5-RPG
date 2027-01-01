@@ -70,6 +70,7 @@ public class UiButtonManager : MonoBehaviour
         
         if (targetButton != null && AllButtons.Contains(targetButton))
         {
+
             RectTransform buttonRect = selected.GetComponent<RectTransform>();
             
             MoveArrowTo(buttonRect);
@@ -95,7 +96,7 @@ public class UiButtonManager : MonoBehaviour
         
         Vector3 localOffset = new Vector3(arrowOffsetX, 0, 0);
         Vector3 targetWorldPosition = targetButton.TransformPoint(localOffset);
-
+         AudioManager.instance.PlayOneShot(AudioManager.instance.Events.ButtonSelect, transform.position);
         Pointer.DOMove(targetWorldPosition, arrowMoveDuration).SetUpdate(true).SetEase(Ease.OutCubic);
 
         Pointer.DORotateQuaternion(targetButton.rotation, arrowMoveDuration).SetUpdate(true).SetEase(Ease.OutCubic);

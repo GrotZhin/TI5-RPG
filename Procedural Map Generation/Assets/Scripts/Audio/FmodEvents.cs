@@ -13,6 +13,13 @@ public class FmodEvents : ScriptableObject
     [field: SerializeField] public EventReference CollectCoin { get; private set; }
     [field: SerializeField] public EventReference CoinSpawn { get; private set; }
 
+    [field: Header("Ui SFX")]
+    [field: SerializeField] public EventReference ButtonSelect { get; private set; }
+    [field: SerializeField] public EventReference OptionsOpen { get; private set; }
+    [field: SerializeField] public EventReference OptionsClose { get; private set; }
+    [field: SerializeField] public EventReference ZipperForward { get; private set; }
+    [field: SerializeField] public EventReference ZipperBack { get; private set; }
+
     [field: Header("Track Sounds")]
     [field: SerializeField] public EventReference LobbyST { get; private set; }
 
